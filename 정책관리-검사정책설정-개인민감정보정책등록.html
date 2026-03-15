@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    
+    <title>AIFILTER 관리자페이지</title>
+
+    <meta name="description" content="AIFILTER 관리자 페이지">
+    <meta name="author" content="AIFILTER">
+    <meta name="robots" content="noindex, nofollow">
+
+    <!--material icon-->
+    <link rel="preload" href="./assets/fonts/material-symbols/material-symbols-outlined.woff2" as="font" type="font/woff2">
+    <link rel="preload" href="./assets/fonts/material-symbols/material-symbols-rounded.woff2" as="font" type="font/woff2">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/material-symbols.css" />
+    <link rel="stylesheet" type="text/css" href="assets/css/style-sy.css" />
+    <link rel="stylesheet" type="text/css" href="assets/css/style-jy.css" />
+
+    <!-- 파비콘 -->
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="flex w-full">
+        <div class="flex items-center gap-5 border-r border-gray-200 pl-6 pr-10">
+            <button class="btn btn-ghost icon-only">
+                <span class="material-symbols-rounded">dataset_linked</span>
+            </button>
+            <div class="flex items-center gap-3">
+                <img src="assets/images/AF-logo.svg" width="146px" height="28px" alt="AF logo"/>
+                <span class="text-2xl mt-1">V2.0</span>
+            </div>
+        </div>
+        
+        <ul class="gnb flex-1">
+            <li>
+                <a href="대시보드.html">
+                    <span class="menu-icon icon1"></span>
+                    <span>대시보드</span>
+                </a>
+            </li>
+            <li>
+                <a href="모니터링-작업관리.html">
+                    <span class="menu-icon icon2"></span>
+                    <span>모니터링</span>
+                </a>
+            </li>
+            <li>
+                <a class="active" href="정책관리-처리정책설정-이미지정책.html">
+                    <span class="menu-icon icon3"></span>
+                    <span>정책 관리</span>
+                </a>
+            </li>
+            <li>
+                <a href="환경설정-연동대상관리-APIKEY관리.html">
+                    <span class="menu-icon icon4"></span>
+                    <span>환경 설정</span>
+                </a>
+            </li>
+            <li>
+                <a href="시스템현황-자원관리.html">
+                    <span class="menu-icon icon5"></span>
+                    <span>시스템 관리</span>
+                </a>
+            </li>
+        </ul>
+        
+        <div class="unb border-l border-gray-200 px-4">
+            <button class="btn btn-ghost relative">
+                <span class="text-3xl material-symbols-rounded">notifications</span>
+                <span class="absolute top-1 right-2 rounded-full bg-red-600 text-white font-bold text-xs px-1 py-0.5">99</span>
+            </button>
+            <div class="dropdown">
+                <button class="dropdown-btn btn-ghost">
+                    <span class="text-3xl material-symbols-rounded text-neutral-600">account_circle</span>
+                    <span>슈퍼관리자님</span>
+                    <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                </button>
+                <ul class="dropdown-menu">
+                    <li><a href="#">내 정보</a></li>
+                    <li><a href="#">비밀번호 변경</a></li>
+                    <li><a href="#">로그아웃</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Wrap -->
+    <div class="wrap">
+        <!-- LNB -->
+        <nav class="lnb">
+            <ul class="lnb-menu">
+                <li class="lnb-item expandable" data-toggle="expand">
+                    <a href="#">처리 정책 설정</a>
+                    <ul class="lnb-submenu">
+                        <li class="lnb-subitem"><a href="정책관리-처리정책설정-이미지정책.html">이미지 정책</a></li>
+                        <li class="lnb-subitem"><a href="정책관리-처리정책설정-문서정책.html">문서 정책</a></li>
+                        <li class="lnb-subitem"><a href="정책관리-처리정책설정-텍스트정책.html">텍스트 정책</a></li>
+                    </ul>
+                </li>
+                <li class="lnb-item expandable active expanded" data-toggle="expand">
+                    <a href="#">검사 정책 설정</a>
+                    <ul class="lnb-submenu">
+                        <li class="lnb-subitem active"><a href="정책관리-검사정책설정-개인민감정보정책.html">개인/민감 정보 정책</a></li>
+                        <li class="lnb-subitem"><a href="정책관리-검사정책설정-사용자패턴정책.html">사용자 패턴 정책</a></li>
+                        <li class="lnb-subitem"><a href="정책관리-검사정책설정-AINER.html">AI NER 정책</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+        
+        <!-- Contents Area -->
+        <div class="contents-area overflow-y-visible">
+            <!-- Page Header -->
+            <div class="contents-title-area">
+                <button class="btn btn-sm btn-outline btn-gray icon-only"  onclick="location.href='정책관리-검사정책설정-개인민감정보정책.html'">
+                    <span class="material-symbols-outlined">chevron_left</span>
+                </button>
+                <h3 class="text-2xl font-bold">개인/민감정보 정책 등록</h3>
+            </div>
+            
+            <!-- Section -->
+            <section class="overflow-y-visible w-full">                
+                <div class="section-body">
+                    <!-- 정책명 입력 -->
+                    <div class="flex items-center border-b border-neutral-200 pb-4">
+                        <label class="font-bold w-56">정책 명 <span class="text-red-500 ml-1">*</span></label>
+                        <div class="flex items-center gap-2">
+                            <input type="text" class="form-input w-80" placeholder="정책 명을 입력하세요.">
+                            <button class="btn btn-outline btn-gray">중복 확인</button>
+                        </div>
+                        <!-- <div class="flex items-center gap-2">
+                            <input type="text" class="form-input success w-64" value="기본 정책">
+                            <button class="btn btn-outline btn-green">확인 완료</button>
+                        </div> -->
+                    </div>
+             
+                    <!-- 패턴 설정-->
+                    <div class="flex items-center gap-4 mt-4">
+                        <h6 class="text-neutral-800 text-base font-bold">패턴 설정</h6>
+                        <label class="custom-checkbox">
+                            <input type="checkbox">
+                            <span class="checkbox-mark"></span>
+                            <span class="checkbox-label">전체 ON</span>
+                        </label>
+                        <div class="tooltip-container ml-auto mr-4 cursor-pointer">
+                            <span class="btn-xs btn-ghost icon-only flex items-center gap-1" data-tooltip="- <b>임계치</b>: 차단 기준이 되는 '최대 허용 검출 건 수'를 의미합니다. <br> - <b>초과 분 검사 체크</b>: 검출 건 수가 설정한 임계치에 도달하더라도 대상을 끝까지 검사하여, 검출된 개인/민감정보를 차단합니다. <br>- <b>초과 분 검사 미체크</b>: 검출 건수가 설정한 임계치에 도달하는 즉시 검사를 중단하고, 그 시점까지 검출된 개인/민감정보를 차단합니다.">
+                                <span class="material-symbols-outlined">info</span>임계치 초과 분 검사란?
+                            </span>
+                            
+                        </div>
+                        <div class="flex items-center text-neutral-500 py-1 px-4 bg-neutral-100 border border-neutral-200 rounded">
+                            <span class="h-4 w-1 bg-emerald-500 rounded-full mr-1"></span>
+                            <span>고유식별정보</span>
+                            <span class="h-4 w-1 bg-indigo-500 rounded-full mr-1 ml-5"></span>
+                            <span>기타 개인정보</span>
+                            <span class="h-4 w-1 bg-amber-500 rounded-full mr-1 ml-5"></span>
+                            <span>사용자정의 패턴</span>
+                        </div>
+                    </div>
+                    
+                    <div class="toggle-container pt-2 pb-4">
+                        <ul class="toggle-list setting-pattern text-neutral-800 w-full">
+                            <li class="toggle-item setting-group green-bar">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked class="toggle-input">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                                <div class="setting-box flex items-center flex-1">
+                                    <h6 class="text-lg font-bold">주민등록번호</h6>
+                                    <div class="flex items-center gap-4">
+                                        <div class="setting-1">
+                                            <label>글자 사이</label>
+                                            <p>공백, 엔터, 없음</p>
+                                        </div>
+                                        <div class="setting-2">
+                                            <label >구분자</label>
+                                            <p>없음, -,/</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-4 ml-auto threshold">
+                                        <label class="custom-checkbox">
+                                            <input type="checkbox">
+                                            <span class="checkbox-mark"></span>
+                                            <span class="checkbox-label">임계치 초과 분 검사</span>
+                                        </label>
+                                        <input type="number" class="form-input w-32" min="0" placeholder="임계치 입력">
+                                    </div>
+                                    <button class="btn btn-gray icon-only ml-4 btn-open-modal" data-modal="setting-patternModal"><span class="material-symbols-rounded">settings</span></button>
+                                </div>
+                            </li>
+                            <li class="toggle-item setting-group green-bar">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked class="toggle-input">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                                <div class="setting-box flex items-center flex-1">
+                                    <h6 class="text-lg font-bold">신주민등록번호</h6>
+                                    <div class="flex items-center gap-4">
+                                        <div class="setting-1">
+                                            <label>글자 사이</label>
+                                            <p>공백, 엔터, 없음</p>
+                                        </div>
+                                        <div class="setting-2">
+                                            <label >구분자</label>
+                                            <p>없음, -,/</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-4 ml-auto threshold">
+                                        <label class="custom-checkbox">
+                                            <input type="checkbox">
+                                            <span class="checkbox-mark"></span>
+                                            <span class="checkbox-label">임계치 초과 분 검사</span>
+                                        </label>
+                                        <input type="number" class="form-input w-32" min="0" placeholder="임계치 입력">
+                                    </div>
+                                    <button class="btn btn-gray icon-only ml-4 btn-open-modal" data-modal="setting-patternModal"><span class="material-symbols-rounded">settings</span></button>
+                                </div>
+                            </li>
+                            <li class="toggle-item setting-group green-bar">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked class="toggle-input">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                                <div class="setting-box flex items-center flex-1">
+                                    <h6 class="text-lg font-bold">외국인등록번호</h6>
+                                    <div class="flex items-center gap-4">
+                                        <div class="setting-1">
+                                            <label>글자 사이</label>
+                                            <p>공백, 엔터, 없음</p>
+                                        </div>
+                                        <div class="setting-2">
+                                            <label >구분자</label>
+                                            <p>없음, -,/</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-4 ml-auto threshold">
+                                        <label class="custom-checkbox">
+                                            <input type="checkbox">
+                                            <span class="checkbox-mark"></span>
+                                            <span class="checkbox-label">임계치 초과 분 검사</span>
+                                        </label>
+                                        <input type="number" class="form-input w-32" min="0" placeholder="임계치 입력">
+                                    </div>
+                                    <button class="btn btn-gray icon-only ml-4 btn-open-modal" data-modal="setting-patternModal"><span class="material-symbols-rounded">settings</span></button>
+                                </div>
+                            </li>
+                            <li class="toggle-item setting-group green-bar">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked class="toggle-input">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                                <div class="setting-box flex items-center flex-1">
+                                    <h6 class="text-lg font-bold">여권번호</h6>
+                                    <div class="flex items-center gap-4">
+                                        <div class="setting-1">
+                                            <label>글자 사이</label>
+                                            <p>공백, 엔터, 없음</p>
+                                        </div>
+                                        <div class="setting-2">
+                                            <label >구분자</label>
+                                            <p>없음, -,/</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-4 ml-auto threshold">
+                                        <label class="custom-checkbox">
+                                            <input type="checkbox">
+                                            <span class="checkbox-mark"></span>
+                                            <span class="checkbox-label">임계치 초과 분 검사</span>
+                                        </label>
+                                        <input type="number" class="form-input w-32" min="0" placeholder="임계치 입력">
+                                    </div>
+                                    <button class="btn btn-gray icon-only ml-4 btn-open-modal" data-modal="setting-patternModal"><span class="material-symbols-rounded">settings</span></button>
+                                </div>
+                            </li>
+                            <li class="toggle-item setting-group green-bar">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked class="toggle-input">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                                <div class="setting-box flex items-center flex-1">
+                                    <h6 class="text-lg font-bold">운전면허번호</h6>
+                                    <div class="flex items-center gap-4">
+                                        <div class="setting-1">
+                                            <label>글자 사이</label>
+                                            <p>공백, 엔터, 없음</p>
+                                        </div>
+                                        <div class="setting-2">
+                                            <label >구분자</label>
+                                            <p>없음, -,/</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-4 ml-auto threshold">
+                                        <label class="custom-checkbox">
+                                            <input type="checkbox">
+                                            <span class="checkbox-mark"></span>
+                                            <span class="checkbox-label">임계치 초과 분 검사</span>
+                                        </label>
+                                        <input type="number" class="form-input w-32" min="0" placeholder="임계치 입력">
+                                    </div>
+                                    <button class="btn btn-gray icon-only ml-4 btn-open-modal" data-modal="setting-patternModal"><span class="material-symbols-rounded">settings</span></button>
+                                </div>
+                            </li>
+                            <li class="toggle-item setting-group indigo-bar">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked class="toggle-input">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                                <div class="setting-box flex items-center flex-1">
+                                    <h6 class="text-lg font-bold">건강보험번호</h6>
+                                    <div class="flex items-center gap-4">
+                                        <div class="setting-1">
+                                            <label>글자 사이</label>
+                                            <p>공백, 엔터, 없음</p>
+                                        </div>
+                                        <div class="setting-2">
+                                            <label >구분자</label>
+                                            <p>없음, -,/</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-4 ml-auto threshold">
+                                        <label class="custom-checkbox">
+                                            <input type="checkbox">
+                                            <span class="checkbox-mark"></span>
+                                            <span class="checkbox-label">임계치 초과 분 검사</span>
+                                        </label>
+                                        <input type="number" class="form-input w-32" min="0" placeholder="임계치 입력">
+                                    </div>
+                                    <button class="btn btn-gray icon-only ml-4 btn-open-modal" data-modal="setting-patternModal"><span class="material-symbols-rounded">settings</span></button>
+                                </div>
+                            </li>
+                            <li class="toggle-item setting-group indigo-bar">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked class="toggle-input">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                                <div class="setting-box flex items-center flex-1">
+                                    <h6 class="text-lg font-bold">신용카드번호</h6>
+                                    <div class="flex items-center gap-4">
+                                        <div class="setting-1">
+                                            <label>글자 사이</label>
+                                            <p>공백, 엔터, 없음</p>
+                                        </div>
+                                        <div class="setting-2">
+                                            <label >구분자</label>
+                                            <p>없음, -,/</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-4 ml-auto threshold">
+                                        <label class="custom-checkbox">
+                                            <input type="checkbox">
+                                            <span class="checkbox-mark"></span>
+                                            <span class="checkbox-label">임계치 초과 분 검사</span>
+                                        </label>
+                                        <input type="number" class="form-input w-32" min="0" placeholder="임계치 입력">
+                                    </div>
+                                    <button class="btn btn-gray icon-only ml-4 btn-open-modal" data-modal="setting-patternModal"><span class="material-symbols-rounded">settings</span></button>
+                                </div>
+                            </li>
+                            <li class="toggle-item setting-group indigo-bar">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked class="toggle-input">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                                <div class="setting-box flex items-center flex-1">
+                                    <h6 class="text-lg font-bold">계좌번호</h6>
+                                    <div class="flex items-center gap-4">
+                                        <div class="setting-1">
+                                            <label>글자 사이</label>
+                                            <p>공백, 엔터, 없음</p>
+                                        </div>
+                                        <div class="setting-2">
+                                            <label >구분자</label>
+                                            <p>없음, -,/</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-4 ml-auto threshold">
+                                        <label class="custom-checkbox">
+                                            <input type="checkbox">
+                                            <span class="checkbox-mark"></span>
+                                            <span class="checkbox-label">임계치 초과 분 검사</span>
+                                        </label>
+                                        <input type="number" class="form-input w-32" min="0" placeholder="임계치 입력">
+                                    </div>
+                                    <button class="btn btn-gray icon-only ml-4 btn-open-modal" data-modal="setting-patternModal"><span class="material-symbols-rounded">settings</span></button>
+                                </div>
+                            </li>
+                            <li class="toggle-item setting-group indigo-bar">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked class="toggle-input">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                                <div class="setting-box flex items-center flex-1">
+                                    <h6 class="text-lg font-bold">휴대전화번호</h6>
+                                    <div class="flex items-center gap-4">
+                                        <div class="setting-1">
+                                            <label>글자 사이</label>
+                                            <p>공백</p>
+                                        </div>
+                                        <div class="setting-2">
+                                            <label >구분자</label>
+                                            <p>없음, -,/</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-4 ml-auto threshold">
+                                        <label class="custom-checkbox">
+                                            <input type="checkbox">
+                                            <span class="checkbox-mark"></span>
+                                            <span class="checkbox-label">임계치 초과 분 검사</span>
+                                        </label>
+                                        <input type="number" class="form-input w-32" min="0" placeholder="임계치 입력">
+                                    </div>
+                                    <button class="btn btn-gray icon-only ml-4 btn-open-modal" data-modal="setting-patternModal"><span class="material-symbols-rounded">settings</span></button>
+                                </div>
+                            </li>
+                            <li class="toggle-item setting-group indigo-bar">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked class="toggle-input">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                                <div class="setting-box flex items-center flex-1">
+                                    <h6 class="text-lg font-bold">일반전화번호</h6>
+                                    <div class="flex items-center gap-4">
+                                        <div class="setting-1">
+                                            <label>글자 사이</label>
+                                            <p>공백, 엔터, 없음</p>
+                                        </div>
+                                        <div class="setting-2">
+                                            <label >구분자</label>
+                                            <p>없음, -,/</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-4 ml-auto threshold">
+                                        <label class="custom-checkbox">
+                                            <input type="checkbox">
+                                            <span class="checkbox-mark"></span>
+                                            <span class="checkbox-label">임계치 초과 분 검사</span>
+                                        </label>
+                                        <input type="number" class="form-input w-32" min="0" placeholder="임계치 입력">
+                                    </div>
+                                    <button class="btn btn-gray icon-only ml-4 btn-open-modal" data-modal="setting-patternModal"><span class="material-symbols-rounded">settings</span></button>
+                                </div>
+                            </li>
+                            <li class="toggle-item setting-group indigo-bar">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked class="toggle-input">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                                <div class="setting-box flex items-center flex-1">
+                                    <h6 class="text-lg font-bold">이메일</h6>
+                                    <div class="flex items-center gap-4">
+                                        <div class="setting-1">
+                                            <label>글자 사이</label>
+                                            <p>공백, 엔터, 없음</p>
+                                        </div>
+                                        <div class="setting-2">
+                                            <label >구분자</label>
+                                            <p>없음, -,/</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-4 ml-auto threshold">
+                                        <label class="custom-checkbox">
+                                            <input type="checkbox">
+                                            <span class="checkbox-mark"></span>
+                                            <span class="checkbox-label">임계치 초과 분 검사</span>
+                                        </label>
+                                        <input type="number" class="form-input w-32" min="0" placeholder="임계치 입력">
+                                    </div>
+                                    <button class="btn btn-gray icon-only ml-4 btn-open-modal" data-modal="setting-patternModal"><span class="material-symbols-rounded">settings</span></button>
+                                </div>
+                            </li>
+                            <li class="toggle-item setting-group indigo-bar">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked class="toggle-input">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                                <div class="setting-box flex items-center flex-1">
+                                    <h6 class="text-lg font-bold">법인번호</h6>
+                                    <div class="flex items-center gap-4">
+                                        <div class="setting-1">
+                                            <label>글자 사이</label>
+                                            <p>공백, 엔터, 없음</p>
+                                        </div>
+                                        <div class="setting-2">
+                                            <label >구분자</label>
+                                            <p>없음, -,/</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-4 ml-auto threshold">
+                                        <label class="custom-checkbox">
+                                            <input type="checkbox">
+                                            <span class="checkbox-mark"></span>
+                                            <span class="checkbox-label">임계치 초과 분 검사</span>
+                                        </label>
+                                        <input type="number" class="form-input w-32" min="0" placeholder="임계치 입력">
+                                    </div>
+                                    <button class="btn btn-gray icon-only ml-4 btn-open-modal" data-modal="setting-patternModal"><span class="material-symbols-rounded">settings</span></button>
+                                </div>
+                            </li>
+                            <li class="toggle-item setting-group indigo-bar">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked class="toggle-input">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                                <div class="setting-box flex items-center flex-1">
+                                    <h6 class="text-lg font-bold">사업자등록번호</h6>
+                                    <div class="flex items-center gap-4">
+                                        <div class="setting-1">
+                                            <label>글자 사이</label>
+                                            <p>공백, 엔터</p>
+                                        </div>
+                                        <div class="setting-2">
+                                            <label >구분자</label>
+                                            <p>없음, -,/</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-4 ml-auto threshold">
+                                        <label class="custom-checkbox">
+                                            <input type="checkbox">
+                                            <span class="checkbox-mark"></span>
+                                            <span class="checkbox-label">임계치 초과 분 검사</span>
+                                        </label>
+                                        <input type="number" class="form-input w-32" min="0" placeholder="임계치 입력">
+                                    </div>
+                                    <button class="btn btn-gray icon-only ml-4 btn-open-modal" data-modal="setting-patternModal"><span class="material-symbols-rounded">settings</span></button>
+                                </div>
+                            </li>
+                            <!--사용자정의 패턴-->
+                            <li class="toggle-item setting-group yellow-bar">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked class="toggle-input">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                                <div class="setting-box flex items-center flex-1">
+                                    <h6 class="text-lg font-bold">금융정보</h6>
+                                    <div class="flex items-center gap-4">
+                                        <div class="setting-1">
+                                            <label>구분</label>
+                                            <p>정규표현식</p>
+                                        </div>
+                                        <div class="setting-2">
+                                            <label >패턴명</label>
+                                            <p>test1, test2, test3, test4, test5, test6, test1, test2, test3, test4, test5, test6,</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-4 ml-auto threshold">
+                                        <label class="custom-checkbox">
+                                            <input type="checkbox">
+                                            <span class="checkbox-mark"></span>
+                                            <span class="checkbox-label">임계치 초과 분 검사</span>
+                                        </label>
+                                        <input type="number" class="form-input w-32" min="0" placeholder="임계치 입력">
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="toggle-item setting-group yellow-bar">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked class="toggle-input">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                                <div class="setting-box flex items-center flex-1">
+                                    <h6 class="text-lg font-bold">금융정보</h6>
+                                    <div class="flex items-center gap-4">
+                                        <div class="setting-1">
+                                            <label>구분</label>
+                                            <p>정규표현식</p>
+                                        </div>
+                                        <div class="setting-2">
+                                            <label >패턴명</label>
+                                            <p>test1, test2, test3, test4, test5, test6, </p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-4 ml-auto threshold">
+                                        <label class="custom-checkbox">
+                                            <input type="checkbox">
+                                            <span class="checkbox-mark"></span>
+                                            <span class="checkbox-label">임계치 초과 분 검사</span>
+                                        </label>
+                                        <input type="number" class="form-input w-32" min="0" placeholder="임계치 입력">
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- 저장 버튼 -->
+                    <div class="section-footer flex justify-end gap-2 mt-4">
+                        <button class="btn btn-gray">
+                            <span class="material-symbols-outlined">close</span>취소
+                        </button>
+                        <button class="btn btn-orange">
+                            <span class="material-symbols-outlined">check</span>등록
+                        </button>
+                        <button class="btn btn-orange">
+                            <span class="material-symbols-outlined">check</span>수정
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!--패턴 설정 모달-->
+    <div class="modal" id="setting-patternModal" hidden>
+        <div class="modal-overlay"></div>
+
+        <div class="modal-dialog modal-dialog-lg">
+            <div class="modal-header">
+                <div class="flex items-center">
+                    <h2 class="modal-title">주민등록번호 패턴 설정하기<h2>
+                    <button class="btn btn-outline btn-gray btn-sm ml-4"><span class="material-symbols-outlined">replay</span>설정 초기화</button>
+                </div>
+                <button class="btn btn-ghost icon-only modal-close" aria-label="닫기">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="modal-body flex flex-col mb-4 gap-4">
+                <section class="border border-neutral-200 bg-neutral-100 rounded-md">
+                    <!-- 섹션 헤더 -->
+                    <div class="flex items-center gap-2 px-4 py-3">
+                        <p class="text-base font-bold text-neutral-800 leading-5">허용 특수문자 안내</p>
+                        <button class="toggle-section btn btn-xs btn-gray icon-only flex-shrink-0">
+                            <span class="material-symbols-outlined arrow-icon">keyboard_arrow_up</span>
+                        </button> 
+                    </div>
+                    <!-- 정보 -->
+                    <div class="collapsible px-6">
+                        <p><b>1. 일반 특수문자 입력 가능</b></p>
+                        <p class="px-3 py-1 bg-neutral-200 rounded-md inline-block">&#126;  &#63;  &#33;  &#64;  &#35;  &#36;  &#37;  &amp;  &#42;  &#40;  &#41;  &lt;  &gt;  &#123;  &#125;  &#91;  &#93;  &#61;  &#43;  &#92;  &#47;  &#58;  &#39;  &quot;  &#46;  &#44;  &#95;</p>
+                        <p>여러 개 입력 시 구분자 없이 입력합니다. 예시: ? ! -</p>
+                        <p class="mt-2"><b>2. ats 특수문자 코드 입력 가능</b></p>
+                        <ul>
+                            <li>a 입력 시: 모든 특수문자 입력 가능</li>
+                            <li>t 입력 시: 탭(Tab) 문자만 입력 가능</li>
+                            <li>s 입력 시: 세미콜론(;)만 입력 가능</li>
+                        </ul>
+                        <p class="mt-2"><b>3. 입력 제한</b></p>
+                        <p class="mb-6">일반 특수문자와 ats 코드는 함께 입력할 수 없습니다.</p>
+                    </div>
+                </section>
+                <section>
+                    <div class="flex items-center mb-2">
+                        <span class="w-24 flex-shrink-0">글자 사이</span>
+                        <div class="flex items-center gap-6 py-2 px-4 bg-neutral-10 border border-neutral-200 rounded-md h-14 flex-1">
+                            <label class="custom-checkbox">
+                                <input type="checkbox" checked>
+                                <span class="checkbox-mark"></span>
+                                <span class="checkbox-label">공백</span>
+                            </label>
+                            <label class="custom-checkbox">
+                                <input type="checkbox" checked>
+                                <span class="checkbox-mark"></span>
+                                <span class="checkbox-label">엔터</span>
+                            </label>
+                            <label class="custom-checkbox">
+                                <input type="checkbox" checked>
+                                <span class="checkbox-mark"></span>
+                                <span class="checkbox-label">없음</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <span class="w-24 flex-shrink-0">구분자</span>
+                        <div class="flex items-center gap-6 py-2 px-4 bg-neutral-10 border border-neutral-200 rounded-md h-14 flex-1">
+                            <label class="custom-checkbox">
+                                <input type="checkbox" checked>
+                                <span class="checkbox-mark"></span>
+                                <span class="checkbox-label">공백</span>
+                            </label>
+                            <label class="custom-checkbox">
+                                <input type="checkbox" checked>
+                                <span class="checkbox-mark"></span>
+                                <span class="checkbox-label">엔터</span>
+                            </label>
+                            <label class="custom-checkbox">
+                                <input type="checkbox" checked>
+                                <span class="checkbox-mark"></span>
+                                <span class="checkbox-label">없음</span>
+                            </label>
+                            <label class="custom-checkbox">
+                                <input type="checkbox" checked>
+                                <span class="checkbox-mark"></span>
+                                <span class="checkbox-label">허용 특수문자</span>
+                            </label>
+                            <div>
+                                <input type="text" class="form-input w-full" placeholder="특수문자 입력"> 
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section>
+                    <div class="flex items-center mb-2">
+                        <p class="font-bold mr-auto">예외 키워드/정규식</p>
+                        <button class="btn btn-sm btn-gray btn-outline mr-2"><span class="material-symbols-outlined">delete</span>삭제</button>
+                        <button class="btn btn-sm btn-orange btn-outline" onclick="openPopover(event, 'exception-setiing')"><span class="material-symbols-outlined">add</span>추가</button>
+                    </div>
+                    <div class="table-wrap slim-scrollbar">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>
+                                        <label class="custom-checkbox">
+                                            <input type="checkbox">
+                                            <span class="checkbox-mark"></span>
+                                        </label>
+                                    </th>
+                                    <th>키워드/정규 표현식</th>
+                                    <th>설정</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <label class="custom-checkbox">
+                                            <input type="checkbox">
+                                            <span class="checkbox-mark"></span>
+                                        </label>
+                                    </td>
+                                    <td>862555</td>
+                                    <td>
+                                        <button class="btn btn-xs btn-gray icon-only" onclick="openPopover(event, 'exception-setiing')"><span class="material-symbols-outlined">edit_square</span></button>
+                                    </td>
+                                </tr>
+                               
+                            </tbody>
+                        </table>
+                    </div>
+
+                </section>
+            </div>
+            <div class="modal-footer flex justify-end gap-2">
+                <button class="btn btn-gray"  onclick="document.getElementById('setting-patternModal').hidden=true"><span class="material-symbols-outlined">close</span>취소</button>
+                <button class="btn btn-orange"><span class="material-symbols-outlined">check</span>적용</button>
+            </div>
+        </div>
+    </div>
+
+    <!--예외 키워드/정규식 설정 팝오버-->
+    <div class="popover-overlay" id="exception-setiing">
+        <div class="popover-container w-96">
+            <div class="popover-content">
+                <div class="form-wrapper">
+                    <div class="form-group">
+                        <label class="form-label">키워드/정규 표현식</label>
+                        <input type="text" class="form-input" placeholder="키워드 또는 정규 표현식을 입력하세요.">
+                    </div>      
+                </div>
+                <div class="flex justify-end gap-2 mt-6">
+                    <button class="btn-cancel btn btn-sm btn-outline btn-gray" onclick="closePopover('exception-setiing')">
+                        <span class="material-symbols-outlined">close</span>
+                        취소
+                    </button>
+                    <button class="btn-confirm btn btn-sm btn-outline btn-orange">
+                        <span class="material-symbols-outlined">check</span>
+                        확인
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/toast.js"></script>
+
+    <script>
+
+        document.querySelectorAll('.toggle-input').forEach(toggle => {
+        toggle.addEventListener('change', () => {
+            // 이 toggle과 같은 그룹(setting-group) 안의 box 찾기
+            const group = toggle.closest('.setting-group');
+            const box = group.querySelector('.setting-box');
+
+            if (toggle.checked) {
+            // ON → 활성화
+            box.classList.remove('opacity-50', 'pointer-events-none');
+            box.querySelectorAll('input').forEach(input => input.disabled = false);
+            box.querySelectorAll('.form-select').forEach(select => select.classList.remove('disabled'));
+            } else {
+            // OFF → 비활성화
+            box.classList.add('opacity-50', 'pointer-events-none');
+            box.querySelectorAll('input').forEach(input => input.disabled = true);
+            box.querySelectorAll('.form-select').forEach(select => select.classList.add('disabled'));
+            }
+        });
+        });
+
+        ////////// 팝업 > 정보 컬렙스
+        document.addEventListener('DOMContentLoaded', () => {
+            const toggleButtons = document.querySelectorAll('.toggle-section');
+
+            toggleButtons.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                const collapsible = btn.closest('section').querySelector('.collapsible');
+                btn.classList.toggle('active');
+                collapsible.classList.toggle('collapsed');
+                });
+            });
+            });
+
+        /////////////////임계치 초과분 검사 체크박스에 따른 input 활성화/비활성화
+        document.addEventListener("DOMContentLoaded", () => {
+            // 모든 threshold 영역 선택
+            const thresholdGroups = document.querySelectorAll('.threshold');
+
+            thresholdGroups.forEach(group => {
+                const checkbox = group.querySelector('input[type="checkbox"]');
+                const thresholdInput = group.querySelector('input[type="number"]');
+
+                const toggleInput = () => {
+                    thresholdInput.disabled = !checkbox.checked;
+                };
+
+                // 초기 상태 반영
+                toggleInput();
+
+                // 이벤트 등록
+                checkbox.addEventListener('change', toggleInput);
+            });
+        });
+
+
+
+        
+    ////////// 브라우저 스크롤발생시 lnb 고정되기 
+
+    const lnb = document.querySelector('.lnb');
+    const TRIGGER = 64; // 스크롤 기준 px 값
+
+    window.addEventListener('scroll', () => {
+    const scrollY = window.scrollY || window.pageYOffset;
+
+        if (scrollY > TRIGGER) {
+            lnb.classList.add('scrolling');
+        } else {
+            lnb.classList.remove('scrolling');
+        }
+    });
+
+    </script>
+
+</body>
+
+</html>

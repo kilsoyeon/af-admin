@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    
+    <title>AIFILTER 관리자페이지</title>
+
+    <meta name="description" content="AIFILTER 관리자 페이지">
+    <meta name="author" content="AIFILTER">
+    <meta name="robots" content="noindex, nofollow">
+
+    <!--material icon-->
+    <link rel="preload" href="./assets/fonts/material-symbols/material-symbols-outlined.woff2" as="font" type="font/woff2">
+    <link rel="preload" href="./assets/fonts/material-symbols/material-symbols-rounded.woff2" as="font" type="font/woff2">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/material-symbols.css" />
+    <link rel="stylesheet" type="text/css" href="assets/css/style-sy.css" />
+    <link rel="stylesheet" type="text/css" href="assets/css/style-jy.css" />
+
+
+    <!-- 파비콘 -->
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+</head>
+
+<body>
+    <!--header-->
+    <header class="flex-shrink-0">
+        <div class="flex items-center gap-5 border-r border-gray-200 pl-6 pr-10">
+            <div class="dropdown">
+                <button class="dropdown-btn btn btn-ghost icon-only" title="연동 사이트">
+                    <span class="material-symbols-rounded text-2xl">dataset_linked</span>
+                </button>
+                <ul class="dropdown-menu w-72">
+                    <li><a href="#" class="flex items-center gap-3"><img src="assets/images/AI데이터학습지원툴-아이콘.svg" width="22px"/> <span>AI 데이터 학습 지원 툴</span></a></li>
+                    <li><a href="#" class="flex items-center gap-3"><img src="assets/images/학습모델테스트페이지-아이콘.svg" width="22px"/> <span>학습 모델 테스트 페이지</span></a></li>
+                </ul>
+            </div> 
+            <div class="flex items-center gap-3">
+                <img src="assets/images/AF-logo.svg" width="146px" height="28px" alt="AF logo"/>
+                <span class="text-2xl mt-1">V2.0</span>
+            </div>
+        </div>
+        <ul class="gnb flex-1">
+            <li>
+                <a href="대시보드.html">
+                    <span class="menu-icon icon1"></span>
+                    <span>대시보드</span>
+                </a>
+            </li>
+            <li>
+                <a href="모니터링-작업관리.html" >
+                    <span class="menu-icon icon2"></span>
+                    <span>모니터링</span>
+                </a>
+            </li>
+            <li>
+                <a href="정책관리-처리정책설정-이미지정책.html">
+                    <span class="menu-icon icon3"></span>
+                    <span>정책 관리</span>
+                </a>
+            </li>
+            <li>
+                <a class="active" href="환경설정-연동대상관리-APIKEY관리.html">
+                    <span class="menu-icon icon4"></span>
+                    <span>환경 설정</span>
+                </a>
+            </li>
+            <li>
+                <a href="시스템현황-자원관리.html">
+                    <span class="menu-icon icon5"></span>
+                    <span>시스템 현황</span>
+                </a>
+            </li>
+        </ul>
+        <div class="unb border-l border-gray-200 px-4">
+            <button class="btn btn-ghost relative">
+                <span class="text-3xl material-symbols-rounded">notifications</span>
+                <span class="absolute top-1 right-2 rounded-full bg-red-600 text-white font-bold text-xs px-1 py-0.5">99+</span>
+            </button>
+            <div class="dropdown">
+                <button class="dropdown-btn btn-ghost">
+                    <span class="text-3xl material-symbols-rounded text-neutral-600">account_circle</span>
+                    <span>슈퍼관리자님</span>
+                    <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                </button>
+                <ul class="dropdown-menu">
+                    <li class="btn-open-modal"><a href="#">정보 변경</a></li>
+                    <li><a href="#">메뉴얼 다운로드</a></li>
+                    <li><a href="#">로그아웃</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+    
+    <div class="wrap">
+        <!--lnb-->
+        <nav class="lnb">
+            <ul class="lnb-menu">
+                <li class="lnb-item expandable active expanded" data-toggle="expand">
+                    <a href="#">연동 대상 관리</a>
+                    <ul class="lnb-submenu">
+                        <li class="lnb-subitem active"><a href="환경설정-연동대상관리-APIKEY관리.html">API KEY 관리</a></li>
+                        <li class="lnb-subitem"><a href="환경설정-연동대상관리-SSO연동설정.html">SSO 연동 설정</a></li>
+                        <li class="lnb-subitem"><a href="환경설정-연동대상관리-RESTAPI.html">REST API</a></li>
+                    </ul>
+                </li>
+                <li class="lnb-item">
+                    <a href="환경설정-관리자설정.html">관리자 설정</a>
+                </li>
+                <li class="lnb-item">
+                    <a href="환경설정-SMTP설정.html">SMTP 설정</a>
+                </li>
+                <li class="lnb-item">
+                    <a href="환경설정-보안설정.html">보안 설정</a>
+                </li>
+                <li class="lnb-item">
+                    <a href="#">감사로그</a>
+                </li>
+                <li class="lnb-item">
+                    <a href="환경설정-라이선스정보.html">라이선스 정보</a>
+                </li>
+            </ul>
+        </nav>
+        <!--contents-->
+        <div class="contents-area">
+            <div class="contents-title-area">
+                <h3 class="text-2xl font-bold">API KEY 관리</h3>
+                <p class="flex-1 text-neutral-600">AIFILTER의 API KEY 목록을 관리합니다.</p>
+                <nav class="breadcrumbs">
+                    <ol class="breadcrumbs-list">
+                        <li class="breadcrumbs-item">
+                            <a href="#" class="breadcrumbs-link"><span class="material-symbols-rounded text-lg">home</span></a>
+                        </li>
+                        <li class="breadcrumbs-item">
+                            <span class="breadcrumbs-current">환경 설정</span>
+                        </li>
+                        <li class="breadcrumbs-item">
+                            <span class="breadcrumbs-current">연동 대상 관리</span>
+                        </li>
+                        <li class="breadcrumbs-item active">
+                            <span class="breadcrumbs-current">API KEY 관리</span>
+                        </li>
+                    </ol>
+                </nav>
+            </div>
+            <div class="contents-body-area">
+                <section class="flex-1 flex flex-col">
+                    <div class="section-top">
+                        <h5>API KEY 목록</h5>
+                    </div>
+                    <div class="section-body">
+                        <div class="flex items-end justify-between">
+                            <div class="form-search w-64">
+                                <input type="text" class="form-input w-full" placeholder="검색어를 입력하세요.">
+                                <button type="button" class="search-btn" aria-label="검색">
+                                    <span class="material-symbols-outlined text-lg">search</span>
+                                </button>
+                            </div>
+                            <div class="flex gap-2">
+                                <button class="btn btn-gray" onclick="openPopover(event, 'apikey-delete')"><span class="material-symbols-outlined">delete</span>삭제</button>
+                                <button class="btn btn-orange" onclick="location.href='환경설정-연동대상관리-APIKEY관리-등록.html'"><span class="material-symbols-outlined">add_2</span>등록</button>
+                            </div>
+                        </div>
+
+                        <!--등록 전 화면-->
+                        <!-- <div class="flex flex-col items-center justify-center flex-1 w-full">
+                            <p class="text-center text-neutral-500 my-20 text-xl">
+                                <span class="material-symbols-outlined block text-2xl mb-4">
+                                    shadow_add
+                                </span>
+                                등록된 API 정보가 없습니다.<br>
+                                우측 상단 [등록] 버튼을 눌러 API 정보를 등록하세요.
+                            </p>
+                        </div> -->
+
+
+                        <div class="table-wrap slim-scrollbar">
+                            <table class="table clickable">
+                                <thead>
+                                    <tr>
+                                        <th>
+                                            <label class="custom-checkbox">
+                                                <input type="checkbox">
+                                                <span class="checkbox-mark"></span>
+                                            </label>
+                                        </th>
+                                        <th>API KEY 명</th>
+                                        <th>API KEY</th>
+                                        <th>적용 대상 명</th>
+                                        <th>만료일</th>
+                                        <th>재발급</th>
+                                        <th>등록 일시</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <label class="custom-checkbox">
+                                                <input type="checkbox">
+                                                <span class="checkbox-mark"></span>
+                                            </label>
+                                        </td>
+                                        <td>PCFILTER</td>
+                                        <td class="text-ellipsis">PFAPIKEY2500014523014</td>
+                                        <td>PCFILTER</td>
+                                        <td><span class="text-red-500">2026-08-01</span></td>
+                                        <td><button class="btn btn-xs btn-gray icon-only" title="재발급"><span class="material-symbols-outlined">published_with_changes</span></button></td>
+                                        <td>2025-02-02 00:00:00</td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <label class="custom-checkbox">
+                                                <input type="checkbox">
+                                                <span class="checkbox-mark"></span>
+                                            </label>
+                                        </td>
+                                        <td>PCFILTER</td>
+                                        <td class="text-ellipsis">PFAPIKEY2500014523014</td>
+                                        <td>PCFILTER</td>
+                                        <td>2026-08-01</td>
+                                        <td><button class="btn btn-xs btn-gray icon-only" title="재발급"><span class="material-symbols-outlined">published_with_changes</span></button></td>
+                                        <td>2025-02-02 00:00:00</td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <label class="custom-checkbox">
+                                                <input type="checkbox">
+                                                <span class="checkbox-mark"></span>
+                                            </label>
+                                        </td>
+                                        <td>PCFILTER</td>
+                                        <td class="text-ellipsis">PFAPIKEY2500014523014</td>
+                                        <td>PCFILTER</td>
+                                        <td>2026-08-01</td>
+                                        <td><button class="btn btn-xs btn-gray icon-only" title="재발급"><span class="material-symbols-outlined">published_with_changes</span></button></td>
+                                        <td>2025-02-02 00:00:00</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="form-select" data-placeholder="15" data-value="" data-select-id="fs-qix30u5g62n">
+                                <div class="selected selected-sm" tabindex="0">
+                                    <div class="selected-value">15</div>
+                                    <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                                </div>
+                                <ul class="options">
+                                    <li class="option" data-value="opt1">15</li>
+                                    <li class="option" data-value="opt2">50</li>
+                                    <li class="option" data-value="opt3">100</li>
+                                </ul>
+                            </div>
+                            <nav class="pagination">
+                                <button class="btn btn-sm btn-ghost" aria-label="이전 페이지"><span class="material-symbols-outlined">chevron_left</span>이전</button>
+                                    <ul class="page-list">
+                                        <li><button class="btn btn-sm btn-ghost is-active">1</button></li>
+                                        <li><button class="btn btn-sm btn-ghost">2</button></li>
+                                        <li><button class="btn btn-sm btn-ghost">3</button></li>
+                                    </ul>
+                                <button class="btn btn-sm btn-ghost" aria-label="다음 페이지">다음 <span class="material-symbols-outlined">chevron_right</span></button>
+                            </nav>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!--API KEY 삭제 팝오버-->
+    <div class="popover-overlay" id="apikey-delete">
+        <div class="popover-container w-80">
+            <div class="flex items-center text-lg font-bold px-5 pt-5 gap-2">
+                <span class="material-symbols-outlined text-xl">delete</span>
+                <span>API KEY 삭제</span>
+            </div>
+            <div class="popover-content -mt-2">
+                <p class="text-sm">
+                    선택한 API KEY를 삭제하시겠습니까?<br>
+                    삭제 즉시, <b class="text-red-600">연동이 불가하며, 등록된 연동 대상 정보도 함께 삭제</b>됩니다.
+                </p>
+                
+                <div class="flex justify-end gap-2 mt-6">
+                    <button class="btn-cancel btn btn-sm btn-outline btn-gray" onclick="closePopover('apikey-delete')">
+                        <span class="material-symbols-outlined">close</span>
+                        취소
+                    </button>
+                    <button class="btn-confirm btn btn-sm btn-outline btn-orange">
+                        <span class="material-symbols-outlined">check</span>
+                        확인
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+ 
+
+    <script>
+
+
+
+    </script>
+<script src="assets/js/common.js"></script>
+
+</body>
+
+
+</html>

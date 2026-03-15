@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    
+    <title>AIFILTER 관리자페이지</title>
+
+    <meta name="description" content="AIFILTER 관리자 페이지">
+    <meta name="author" content="AIFILTER">
+    <meta name="robots" content="noindex, nofollow">
+
+    <!--material icon-->
+    <link rel="preload" href="./assets/fonts/material-symbols/material-symbols-outlined.woff2" as="font" type="font/woff2">
+    <link rel="preload" href="./assets/fonts/material-symbols/material-symbols-rounded.woff2" as="font" type="font/woff2">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/material-symbols.css" />
+    <link rel="stylesheet" type="text/css" href="assets/css/style-sy.css" />
+    <link rel="stylesheet" type="text/css" href="assets/css/style-jy.css" />
+
+
+    <!-- 파비콘 -->
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+</head>
+
+<body>
+    <!--header-->
+    <header class="flex-shrink-0">
+        <div class="flex items-center gap-5 border-r border-gray-200 pl-6 pr-10">
+            <div class="dropdown">
+                <button class="dropdown-btn btn btn-ghost icon-only" title="연동 사이트">
+                    <span class="material-symbols-rounded text-2xl">dataset_linked</span>
+                </button>
+                <ul class="dropdown-menu w-72">
+                    <li><a href="#" class="flex items-center gap-3"><img src="assets/images/AI데이터학습지원툴-아이콘.svg" width="22px"/> <span>AI 데이터 학습 지원 툴</span></a></li>
+                    <li><a href="#" class="flex items-center gap-3"><img src="assets/images/학습모델테스트페이지-아이콘.svg" width="22px"/> <span>학습 모델 테스트 페이지</span></a></li>
+                </ul>
+            </div> 
+            <div class="flex items-center gap-3">
+                <img src="assets/images/AF-logo.svg" width="146px" height="28px" alt="AF logo"/>
+                <span class="text-2xl mt-1">V2.0</span>
+            </div>
+        </div>
+        <ul class="gnb flex-1">
+            <li>
+                <a href="대시보드.html">
+                    <span class="menu-icon icon1"></span>
+                    <span>대시보드</span>
+                </a>
+            </li>
+            <li>
+                <a class="active" href="모니터링-작업관리.html">
+                    <span class="menu-icon icon2"></span>
+                    <span>모니터링</span>
+                </a>
+            </li>
+            <li>
+                <a href="정책관리-처리정책설정-이미지정책.html">
+                    <span class="menu-icon icon3"></span>
+                    <span>정책 관리</span>
+                </a>
+            </li>
+            <li>
+                <a href="환경설정-연동대상관리-APIKEY관리.html">
+                    <span class="menu-icon icon4"></span>
+                    <span>환경 설정</span>
+                </a>
+            </li>
+            <li>
+                <a href="시스템현황-자원관리.html">
+                    <span class="menu-icon icon5"></span>
+                    <span>시스템 관리</span>
+                </a>
+            </li>
+        </ul>
+        <div class="unb border-l border-gray-200 px-4">
+            <button class="btn btn-ghost relative" onclick="openPopover(event, 'popover-alert')" title="대기중">
+                <span class="text-3xl material-symbols-rounded">notifications</span>
+                <span class="absolute top-1 right-2 rounded-full bg-red-600 text-white font-bold text-xs px-1 py-0.5">99+</span>
+            </button>
+            <div class="dropdown">
+                <button class="dropdown-btn btn-ghost">
+                    <span class="text-3xl material-symbols-rounded text-neutral-600">account_circle</span>
+                    <span>슈퍼관리자님</span>
+                    <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                </button>
+                <ul class="dropdown-menu">
+                    <li class="btn-open-modal" data-modal="myinfoModal"><a href="#">정보 변경</a></li>
+                    <li><a href="#">메뉴얼 다운로드</a></li>
+                    <li><a href="#">로그아웃</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+    
+    <div class="wrap">
+        <!--lnb-->
+        <nav class="lnb">
+            <ul class="lnb-menu">
+                <li class="lnb-item">
+                    <a href="모니터링-작업관리.html">작업 관리</a>
+                </li>
+                <li class="lnb-item expandable expanded active" data-toggle="expand">
+                    <a href="#">로그 조회</a>
+                    <ul class="lnb-submenu">
+                        <li class="lnb-subitem"><a href="모니터링-로그관리-이미지로그.html">이미지 로그</a></li>
+                        <li class="lnb-subitem"><a href="모니터링-로그관리-문서로그.html">문서 로그</a></li>
+                        <li class="lnb-subitem active"><a href="모니터링-로그관리-텍스트로그.html">텍스트 로그</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+        <!--contents-->
+        <div class="contents-area overflow-y-visible">
+            <div class="contents-title-area">
+                <h3 class="text-2xl font-bold">텍스트 로그</h3>
+                <p class="flex-1 text-neutral-600">설정한 정책을 기준으로, 텍스트(Plaintext) 처리 로그를 확인합니다.</p>
+                <nav class="breadcrumbs">
+                    <ol class="breadcrumbs-list">
+                        <li class="breadcrumbs-item">
+                            <a href="#" class="breadcrumbs-link"><span class="material-symbols-rounded text-lg">home</span></a>
+                        </li>
+                        <li class="breadcrumbs-item">
+                            <span class="breadcrumbs-current">모니터링</span>
+                        </li>
+                        <li class="breadcrumbs-item">
+                            <span class="breadcrumbs-current">로그 조회</span>
+                        </li>
+                        <li class="breadcrumbs-item active">
+                            <span class="breadcrumbs-current">텍스트 로그</span>
+                        </li>
+                    </ol>
+                </nav>
+            </div>
+            <div class="contents-body-area">                
+                <section class="flex-1 flex overflow-y-visible w-full">
+                    <div class="section-top">
+                        <h5 class=" ">텍스트 로그 목록</h5>
+                    </div>
+                    <!--최초 진입시, 검색하지 않았을때-->
+                    <!-- <div class="flex flex-col items-center justify-center flex-1 w-full">
+                        <p class="text-center text-neutral-500 my-20 text-xl">
+                            <span class="material-symbols-outlined block text-3xl mb-4">
+                                search_off
+                            </span>
+                            텍스트 로그 목록이 없습니다.
+                        </p> 
+                    </div>  -->
+                    <div class="section-body gap-2">
+                        <div class="flex items-end justify-between bg-neutral-100 p-3 rounded-md">
+                            <!--검색 옵션-->
+                            <div class="flex flex-col">
+                                <!--기본 검색-->
+                                <div class="flex gap-2">
+                                    <div class="form-group">
+                                        <label class="form-label">기간 조회</label>
+                                        <div class="flex items-center gap-1">
+                                            <div class="form-select w-32" id="periodSelect">
+                                                <div class="selected" tabindex="0">
+                                                    <div class="selected-value">일주일</div>
+                                                    <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                                                </div>
+                                                <ul class="options">
+                                                    <li class="option" data-value="week">일주일</li>
+                                                    <li class="option" data-value="month">한달</li>
+                                                    <li class="option" data-value="custom">사용자 지정</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group w-80 hidden" id="dateRangeGroup">
+                                        <label class="form-label">만료 기간 설정</label>
+                                        <div class="relative">
+                                            <input 
+                                                type="text" 
+                                                id="dateRange"
+                                                readonly 
+                                                placeholder="날짜 범위를 선택하세요"
+                                                class="form-input w-full cursor-pointer"
+                                            >
+                                            <div id="rangeCalendar" class="hidden fixed z-[9999]"></div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group ml-3">
+                                        <label class="form-label">검색어</label>
+                                        <div class="flex items-center">
+                                            <div class="form-search-group">
+                                                <div class="form-select">
+                                                    <div class="selected" tabindex="0">
+                                                        <div class="selected-value">전체</div>
+                                                        <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                                                    </div>
+                                                    <ul class="options">
+                                                        <li class="option" data-value="opt1">전체</li>
+                                                        <li class="option" data-value="opt3">데이터 명</li>
+                                                    </ul>
+                                                </div>
+                                                <div class="form-search">
+                                                    <input type="text" class="form-input w-full" placeholder="검색어를 입력하세요.">
+                                                    <button type="button" class="search-btn" aria-label="검색">
+                                                        <span class="material-symbols-outlined text-lg">search</span>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!--상세 검색 (기본 숨김)-->
+                                <div id="detailSearchArea" class="detail-search-area close">
+                                    <div class="flex gap-5 pt-3">
+                                        <div class="form-group w-60">
+                                            <label class="form-label">연동 대상</label>
+                                            <div class="form-select">
+                                                <div class="selected" tabindex="0">
+                                                    <div class="selected-value">전체</div>
+                                                    <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                                                </div>
+                                                <ul class="options">
+                                                    <li class="option" data-value="opt1">전체</li>
+                                                    <li class="option" data-value="opt1">PCFILTER</li>
+                                                    <li class="option" data-value="opt2">WEBFILTER</li>
+                                                    <li class="option" data-value="opt2">SERVERFILTER</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                        <div class="form-group w-32">
+                                            <label class="form-label">개인/민감정보 검사</label>
+                                            <div class="form-select">
+                                                <div class="selected" tabindex="0">
+                                                    <div class="selected-value">전체</div>
+                                                    <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                                                </div>
+                                                <ul class="options">
+                                                    <li class="option" data-value="opt1">전체</li>
+                                                    <li class="option" data-value="opt2">ON</li>
+                                                    <li class="option" data-value="opt2">OFF</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                        <div class="form-group w-32">
+                                            <label class="form-label">AI NER 검사</label>
+                                            <div class="form-select">
+                                                <div class="selected" tabindex="0">
+                                                    <div class="selected-value">전체</div>
+                                                    <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                                                </div>
+                                                <ul class="options">
+                                                    <li class="option" data-value="opt1">전체</li>
+                                                    <li class="option" data-value="opt2">ON</li>
+                                                    <li class="option" data-value="opt2">OFF</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                        <div class="form-group w-32">
+                                            <label class="form-label">비식별 처리</label>
+                                            <div class="form-select">
+                                                <div class="selected" tabindex="0">
+                                                    <div class="selected-value">전체</div>
+                                                    <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                                                </div>
+                                                <ul class="options">
+                                                    <li class="option" data-value="opt1">전체</li>
+                                                    <li class="option" data-value="opt2">ON</li>
+                                                    <li class="option" data-value="opt2">OFF</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>                            
+                            <!--검색 버튼-->
+                            <div class="search-buttons flex items-center gap-2">
+                                <button type="button" class="btn btn-sm btn-ghost detail-search-toggle" id="detailSearchToggle">
+                                    <span class="material-symbols-rounded toggle-icon">keyboard_arrow_down</span>
+                                    상세 검색
+                                </button>
+                                <button type="button" class="btn btn-gray">
+                                    <span class="material-symbols-rounded toggle-icon">replay</span>
+                                    초기화
+                                </button>
+                                <button type="button" class="btn btn-outline btn-orange">
+                                    <span class="material-symbols-outlined">search</span>
+                                    검색
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-between items-center mt-2">
+                            <div class="flex items-center gap-1 text-neutral-500">
+                                <span class="material-symbols-outlined">info</span>
+                                <span>텍스트 처리 상태가 완료된 파일만 목록에서 확인할 수 있습니다.</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button class="btn btn-sm btn-outline btn-gray"onclick="openPopover(event, 'imglog-delete')"><span class="material-symbols-outlined">delete</span>삭제</button>
+                                <button class="btn btn-sm btn-outline btn-gray"><span class="material-symbols-outlined">file_download</span>엑셀 다운로드</button>
+                            </div>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>
+                                            <label class="custom-checkbox">
+                                                <input type="checkbox">
+                                                <span class="checkbox-mark"></span>
+                                            </label>
+                                        </th>
+                                        <th>처리 일시</th>
+                                        <th>연동 대상 명</th>
+                                        <th>데이터 명</th>
+                                        <th>데이터 크기</th>
+                                        <th>개인/민감정보 검출</th>
+                                        <th>AI NER 검출</th>
+                                        <th>비식별 처리</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="is-selected btn-open-modal cursor-pointer" data-modal="searchallModal" >
+                                        <td>
+                                            <label class="custom-checkbox">
+                                                <input type="checkbox">
+                                                <span class="checkbox-mark"></span>
+                                            </label>
+                                        </td>
+                                        <td>2025-10-17</td>
+                                        <td>PCFILTER</td>
+                                        <td class="text-ellipsis">안녕하세요 어쩌구 저쩌구 이렇게 데이터 명이 길어지는건 어쩌라는거야 대부분 길어지는거야? 문단에서 끊는거야?</td>
+                                        <td>4KB</td>
+                                        <td>
+                                            <a href="#" class="btn-open-modal" data-modal="personalModal"onclick="event.stopPropagation()"
+                                            data-tooltip="
+                                            • 주민등록번호 : 1건<br>
+                                            • 여권번호 : 1건<br>
+                                            • 외국인등록번호 : 1건">
+                                                <span class="text-neutral-800 font-bold underline">3건</span>
+                                            </a>
+                                        </td>
+                                        <td>
+                                            <a href="#" class="btn-open-modal" data-modal="ainerModal">
+                                                <span class="text-neutral-800 font-bold underline">1건</span>
+                                            </a>
+                                        </td>
+                                        <td>
+                                            <button class="btn btn-xs btn-gray icon-only btn-open-modal" data-modal="deidentifyModal" onclick="event.stopPropagation()"><span class="material-symbols-outlined">search</span></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <label class="custom-checkbox">
+                                                <input type="checkbox">
+                                                <span class="checkbox-mark"></span>
+                                            </label>
+                                        </td>
+                                        <td>2025-10-17</td>
+                                        <td>PCFILTER</td>
+                                        <td class="text-ellipsis">안녕하세요 어쩌구 저쩌구 이렇게 데이터 명이 길어지는건 어쩌라는거야 대부분 길어지는거야? 문단에서 끊는거야?</td>
+                                        <td>4KB</td>
+                                        <td>
+                                            <a href="#" class="btn-open-modal" data-modal="personalModal"onclick="event.stopPropagation()"
+                                            data-tooltip="
+                                            • 주민등록번호 : 1건<br>
+                                            • 여권번호 : 1건<br>
+                                            • 외국인등록번호 : 1건">
+                                                <span class="text-neutral-800 font-bold underline">3건</span>
+                                            </a>
+                                        </td>
+                                        <td>
+                                            <a href="#" class="btn-open-modal" data-modal="ainerModal">
+                                                <span class="text-neutral-800 font-bold underline">1건</span>
+                                            </a>
+                                        </td>
+                                        <td>
+                                            <button class="btn btn-xs btn-gray icon-only btn-open-modal" data-modal="deidentifyModal" onclick="event.stopPropagation()"><span class="material-symbols-outlined">search</span></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <nav class="pagination">
+                            <div class="form-select">
+                                <div class="  selected selected selected-sm" tabindex="0">
+                                    <div class="selected-value">15</div>
+                                    <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                                </div>
+                                <ul class="options">
+                                    <li class="option" data-value="opt1">15</li>
+                                    <li class="option" data-value="opt2">50</li>
+                                    <li class="option" data-value="opt3">100</li>
+                                </ul>
+                            </div>
+                            <button class="btn btn-sm btn-ghost" aria-label="이전 페이지"><span class="material-symbols-outlined">chevron_left</span>이전</button>
+                                <ul class="page-list">
+                                    <li><button class="btn btn-sm btn-ghost is-active">1</button></li>
+                                    <li><button class="btn btn-sm btn-ghost">2</button></li>
+                                    <li><button class="btn btn-sm btn-ghost">3</button></li>
+                                </ul>
+                            <button class="btn btn-sm btn-ghost" aria-label="다음 페이지">다음 <span class="material-symbols-outlined">chevron_right</span></button>
+                        </nav>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 개인/민감정보 검출 모달 -->
+    <div class="modal" id="personalModal" hidden>
+        <div class="modal-overlay"></div>
+
+        <div class="modal-dialog modal-dialog-lg">
+            <div class="modal-header">
+                <div class="flex items-center">
+                    <h2 class="modal-title">개인/민감정보 검출 조회<h2>
+                </div>
+                <button class="btn btn-ghost icon-only modal-close" aria-label="닫기">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <section class="border border-neutral-200 bg-neutral-100 rounded-md">
+                    <!-- 섹션 헤더 -->
+                    <div class="flex items-center gap-2 px-4 py-3">
+                        <p class="text-base font-bold text-neutral-800 leading-5">텍스트 기본 정보</p>
+                        <button class="toggle-section btn btn-xs btn-gray icon-only flex-shrink-0">
+                            <span class="material-symbols-outlined arrow-icon">keyboard_arrow_up</span>
+                        </button> 
+                    </div>
+                    <!-- 정보 테이블 -->
+                    <div class="info-grid collapsible">
+                        <table class="info-table w-full">
+                            <tbody>
+                                <tr>
+                                    <th>데이터 명</th>
+                                    <td colspan="3" class="text-ellipsis">데이터 명이 엄청 길어질수도 있는거라 일단 한줄을 길게 놓고 쩜쩜쩜 했는데 오버하면 나와야해요</td>
+                                </tr>
+                                <tr>
+                                    
+                                    <th>처리 일시</th>
+                                    <td>2025-00-00 00:00</td>
+                                    <th>요청 일시</th>
+                                    <td>2025-00-00 00:00</td>
+                                </tr>
+                                <tr>
+                                    <th>API KEY 명</th>
+                                    <td>PCFILTER</td>
+                                    <th>연동 대상 정보</th>
+                                    <td>PCFILTER (1.1.1.1)</td>
+                                </tr>
+                                <tr>
+                                    <th>데이터 크기</th>
+                                    <td>4KB</td>
+                                    <th>유형 구분</th>
+                                    <td>텍스트</td>
+                                </tr>
+                                <tr>
+                                    <th>적용 정책</th>
+                                    <td colspan="2">
+                                        <div class="flex items-center gap-2">
+                                            <span class="font-bold">기본 정책</span>
+                                            <button class="btn btn-sm btn-outline btn-gray ml-3">
+                                                <span class="material-symbols-outlined">search</span>정책 미리보기
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                <section class="mt-4 flex flex-col gap-2">
+                    <div class="flex items-center">
+                        <label class="font-bold w-28">검출 정보</label>
+                        <div class="border border-neutral-200 rounded-md py-2 px-4 w-full">
+                            <p class="text-neutral-800">
+                                총 <b>3</b>건 (계좌번호 : 1 건  / 휴대전화전호 : 1건 / 주민등록번호 : 1건)
+                            </p>
+                        </div>
+                    </div>
+                    <div class="result-box slim-scrollbar">
+                        <p class="text-wrap text-neutral-800">
+                            계좌번호 : 111-******-*****<br>
+                            계좌번호 : 010-****-****<br>
+                            주민등록번호 : 901212-2******<br>
+                        </p>
+                    </div>  
+                </section>
+            </div>
+            <div class="modal-footer">
+            <button class="btn btn-orange"><span class="material-symbols-outlined">check</span>확인</button>
+            </div>
+        </div>
+    </div>
+
+    <!--  AI NER 검출 모달 -->
+    <div class="modal" id="ainerModal" hidden>
+        <div class="modal-overlay"></div>
+
+        <div class="modal-dialog modal-dialog-lg">
+            <div class="modal-header">
+                <div class="flex items-center">
+                    <h2 class="modal-title">AI NER 검출 조회<h2>
+                </div>
+                <button class="btn btn-ghost icon-only modal-close" aria-label="닫기">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <section class="border border-neutral-200 bg-neutral-100 rounded-md">
+                    <!-- 섹션 헤더 -->
+                    <div class="flex items-center gap-2 px-4 py-3">
+                        <p class="text-base font-bold text-neutral-800 leading-5">문서 기본 정보</p>
+                        <button class="toggle-section btn btn-xs btn-gray icon-only flex-shrink-0">
+                            <span class="material-symbols-outlined arrow-icon">keyboard_arrow_up</span>
+                        </button> 
+                    </div>
+                    <!-- 정보 테이블 -->
+                    <div class="info-grid collapsible">
+                        <table class="info-table w-full">
+                            <tbody>
+                                <tr>
+                                    <th>데이터 명</th>
+                                    <td colspan="3" class="text-ellipsis">데이터 명이 엄청 길어질수도 있는거라 일단 한줄을 길게 놓고 쩜쩜쩜 했는데 오버하면 나와야해요</td>
+                                </tr>
+                                <tr>
+                                    
+                                    <th>처리 일시</th>
+                                    <td>2025-00-00 00:00</td>
+                                    <th>요청 일시</th>
+                                    <td>2025-00-00 00:00</td>
+                                </tr>
+                                <tr>
+                                    <th>API KEY 명</th>
+                                    <td>PCFILTER</td>
+                                    <th>연동 대상 정보</th>
+                                    <td>PCFILTER (1.1.1.1)</td>
+                                </tr>
+                                <tr>
+                                    <th>데이터 크기</th>
+                                    <td>4KB</td>
+                                    <th>유형 구분</th>
+                                    <td>텍스트</td>
+                                </tr>
+                                <tr>
+                                    <th>적용 정책</th>
+                                    <td colspan="2">
+                                        <div class="flex items-center gap-2">
+                                            <span class="font-bold">기본 정책</span>
+                                            <button class="btn btn-sm btn-outline btn-gray ml-3">
+                                                <span class="material-symbols-outlined">search</span>정책 미리보기
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                <section class="mt-4 flex flex-col gap-2">
+                    <div class="flex items-center">
+                        <label class="font-bold w-28">검출 정보</label>
+                        <div class="border border-neutral-200 rounded-md py-2 px-4 w-full">
+                            <p class="text-neutral-800">
+                                총 <b>1</b>건 (이름 : 1 건)
+                            </p>
+                        </div>
+                    </div>
+                    <div class="result-box slim-scrollbar">
+                        <p class="text-wrap text-neutral-800">
+                            사람 이름 : 버**<br>
+                        </p>
+                    </div>
+                </section>
+            </div>
+            <div class="modal-footer">
+            <button class="btn btn-orange"><span class="material-symbols-outlined">check</span>확인</button>
+            </div>
+        </div>
+    </div>
+
+    <!--  비식별 처리 모달 -->
+    <div class="modal" id="deidentifyModal" hidden>
+        <div class="modal-overlay"></div>
+
+        <div class="modal-dialog modal-dialog-lg">
+            <div class="modal-header">
+                <div class="flex items-center">
+                    <h2 class="modal-title">비식별 처리 조회<h2>
+                </div>
+                <button class="btn btn-ghost icon-only modal-close" aria-label="닫기">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <section class="border border-neutral-200 bg-neutral-100 rounded-md">
+                    <!-- 섹션 헤더 -->
+                    <div class="flex items-center gap-2 px-4 py-3">
+                        <p class="text-base font-bold text-neutral-800 leading-5">문서 기본 정보</p>
+                        <button class="toggle-section btn btn-xs btn-gray icon-only flex-shrink-0">
+                            <span class="material-symbols-outlined arrow-icon">keyboard_arrow_up</span>
+                        </button> 
+                    </div>
+                    <!-- 정보 테이블 -->
+                    <div class="info-grid collapsible">
+                        <table class="info-table w-full">
+                            <tbody>
+                                <tr>
+                                    <th>데이터 명</th>
+                                    <td colspan="3" class="text-ellipsis">데이터 명이 엄청 길어질수도 있는거라 일단 한줄을 길게 놓고 쩜쩜쩜 했는데 오버하면 나와야해요</td>
+                                </tr>
+                                <tr>
+                                    
+                                    <th>처리 일시</th>
+                                    <td>2025-00-00 00:00</td>
+                                    <th>요청 일시</th>
+                                    <td>2025-00-00 00:00</td>
+                                </tr>
+                                <tr>
+                                    <th>API KEY 명</th>
+                                    <td>PCFILTER</td>
+                                    <th>연동 대상 정보</th>
+                                    <td>PCFILTER (1.1.1.1)</td>
+                                </tr>
+                                <tr>
+                                    <th>데이터 크기</th>
+                                    <td>4KB</td>
+                                    <th>유형 구분</th>
+                                    <td>텍스트</td>
+                                </tr>
+                                <tr>
+                                    <th>적용 정책</th>
+                                    <td colspan="2">
+                                        <div class="flex items-center gap-2">
+                                            <span class="font-bold">기본 정책</span>
+                                            <button class="btn btn-sm btn-outline btn-gray ml-3">
+                                                <span class="material-symbols-outlined">search</span>정책 미리보기
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                <section class="mt-4 flex flex-col gap-2">
+                    <div class="flex items-center">
+                        <label class="font-bold w-28 flex-shrink-0">비식별 처리</label>
+                        <div class="flex-1 border border-neutral-200 rounded-md py-2 px-4 w-full">
+                            <p class="text-neutral-800">ON (마스킹)</p>
+                        </div>
+                    </div>
+                    <div class="result-box">
+                        <button class="btn btn-sm btn-ghost ml-auto sticky top-0 z-10">
+                            <span class="material-symbols-outlined">copy_all</span><span class="py-2">텍스트 복사하기</span>
+                        </button>
+                        <div>
+                            <p class="text-wrap text-neutral-800">
+                                안녕하세요 길**입니다.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            <div class="modal-footer">
+            <button class="btn btn-orange"><span class="material-symbols-outlined">check</span>확인</button>
+            </div>
+        </div>
+    </div>
+
+    <!--  통합조회 모달 -->
+    <div class="modal" id="searchallModal" hidden>
+        <div class="modal-overlay"></div>
+        <div class="modal-dialog modal-dialog-lg">
+            <div class="modal-header">
+                <div class="flex items-center">
+                    <h2 class="modal-title">통합 조회<h2>
+                </div>
+                <button class="btn btn-ghost icon-only modal-close" aria-label="닫기">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <section class="border border-neutral-200 bg-neutral-100 rounded-md">
+                    <!-- 섹션 헤더 -->
+                    <div class="flex items-center gap-2 px-4 py-3">
+                        <p class="text-base font-bold text-neutral-800 leading-5">문서 기본 정보</p>
+                        <button class="toggle-section btn btn-xs btn-gray icon-only flex-shrink-0">
+                            <span class="material-symbols-outlined arrow-icon">keyboard_arrow_up</span>
+                        </button> 
+                    </div>
+                    <!-- 정보 테이블 -->
+                    <div class="info-grid collapsible">
+                        <table class="info-table w-full">
+                            <tbody>
+                                <tr>
+                                    <th>데이터 명</th>
+                                    <td colspan="3" class="text-ellipsis">데이터 명이 엄청 길어질수도 있는거라 일단 한줄을 길게 놓고 쩜쩜쩜 했는데 오버하면 나와야해요</td>
+                                </tr>
+                                <tr>
+                                    
+                                    <th>처리 일시</th>
+                                    <td>2025-00-00 00:00</td>
+                                    <th>요청 일시</th>
+                                    <td>2025-00-00 00:00</td>
+                                </tr>
+                                <tr>
+                                    <th>API KEY 명</th>
+                                    <td>PCFILTER</td>
+                                    <th>연동 대상 정보</th>
+                                    <td>PCFILTER (1.1.1.1)</td>
+                                </tr>
+                                <tr>
+                                    <th>데이터 크기</th>
+                                    <td>4KB</td>
+                                    <th>유형 구분</th>
+                                    <td>텍스트</td>
+                                </tr>
+                                <tr>
+                                    <th>적용 정책</th>
+                                    <td colspan="2">
+                                        <div class="flex items-center gap-2">
+                                            <span class="font-bold">기본 정책</span>
+                                            <button class="btn btn-sm btn-outline btn-gray ml-3">
+                                                <span class="material-symbols-outlined">search</span>정책 미리보기
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                <section class="mt-4">
+                    <div class="tab-container">
+                        <div class="tab-header border-b-neutral-200">
+                            <button class="tab-btn" data-tab="1">개인/민감정보 검출</button>
+                            <button class="tab-btn" data-tab="2">AI NER 객체 검출</button>
+                            <button class="tab-btn" data-tab="3">비식별 처리</button>
+                        </div>
+                        <div class="tab-content border-t border-neutral-200" data-tab="1">
+                            <div class="tab-wrap flex flex-col gap-2">
+                                <div class="flex items-center">
+                                    <label class="font-bold w-28">검출 정보</label>
+                                    <div class="border border-neutral-200 rounded-md py-2 px-4 w-full">
+                                        <p class="text-neutral-800">
+                                            총 <b>3</b>건 (계좌번호 : 1 건  / 휴대전화전호 : 1건 / 주민등록번호 : 1건)
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="result-box slim-scrollbar">
+                                    <p class="text-wrap text-neutral-800">
+                                        계좌번호 : 111-******-*****<br>
+                                        계좌번호 : 010-****-****<br>
+                                        주민등록번호 : 901212-2******<br>
+                                    </p>
+                                </div>  
+                            </div>
+                        </div>
+                        
+                        <div class="tab-content border-t border-neutral-200" data-tab="2" hidden>
+                            <div class="tab-wrap flex flex-col gap-2">
+                                <div class="flex items-center">
+                                    <label class="font-bold w-28">검출 정보</label>
+                                    <div class="border border-neutral-200 rounded-md py-2 px-4 w-full">
+                                        <p class="text-neutral-800">
+                                            총 <b>1</b>건 (이름 : 1 건)
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="result-box slim-scrollbar">
+                                    <p class="text-wrap text-neutral-800">
+                                        사람 이름 : 버**<br>
+                                    </p>
+                                </div> 
+                            </div>
+                        </div>
+
+                        <div class="tab-content border-t border-neutral-200" data-tab="3" hidden>
+                            <div class="tab-wrap flex flex-col gap-2">
+                                <div class="flex items-center">
+                                    <label class="font-bold w-28 flex-shrink-0">비식별 처리</label>
+                                    <div class="flex-1 border border-neutral-200 rounded-md py-2 px-4 w-full">
+                                        <p class="text-neutral-800">ON (마스킹)</p>
+                                    </div>
+                                </div>
+                                <div class="result-box">
+                                    <button class="btn btn-sm btn-ghost ml-auto sticky top-0 z-10">
+                                        <span class="material-symbols-outlined">copy_all</span><span class="py-2">텍스트 복사하기</span>
+                                    </button>
+                                    <div>
+                                        <p class="text-wrap text-neutral-800">
+                                            안녕하세요 길**입니다.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            <div class="modal-footer">
+            <button class="btn btn-orange"><span class="material-symbols-outlined">check</span>확인</button>
+            </div>
+        </div>
+    </div>
+
+    <!--이미지 로그 삭제 팝오버-->
+    <div class="popover-overlay" id="imglog-delete">
+        <div class="popover-container w-80">
+            <div class="flex items-center text-lg font-bold px-5 pt-5 gap-2">
+                <span class="material-symbols-outlined text-xl">delete</span>
+                <span>이미지 로그 삭제</span>
+            </div>
+            <div class="popover-content -mt-2">
+                <p class="text-sm">
+                    선택한 이미지 로그를 삭제하시겠습니까?
+                </p>
+                
+                <div class="flex justify-end gap-2 mt-6">
+                    <button class="btn-cancel btn btn-sm btn-outline btn-gray" onclick="closePopover('imglog-delete')">
+                        <span class="material-symbols-outlined">close</span>
+                        취소
+                    </button>
+                    <button class="btn-confirm btn btn-sm btn-outline btn-orange">
+                        <span class="material-symbols-outlined">check</span>
+                        확인
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/toast.js"></script>
+    <script>
+    /////////// 상세검색, 사용자 지정 만료기간 오픈
+    document.addEventListener('DOMContentLoaded', function() {
+        // 상세 검색 토글 기능
+        const detailSearchToggle = document.getElementById('detailSearchToggle');
+        const detailSearchArea = document.getElementById('detailSearchArea');
+        const toggleIcon = detailSearchToggle.querySelector('.toggle-icon');
+        
+        detailSearchToggle.addEventListener('click', function() {
+            detailSearchArea.classList.toggle('close');
+            
+            if (detailSearchArea.classList.contains('close')) {
+                toggleIcon.style.transform = 'rotate(0deg)';
+            } else {
+                toggleIcon.style.transform = 'rotate(180deg)';
+            }
+        });
+
+        // 기간 조회 선택 시 만료 기간 설정 표시/숨김
+        const periodSelect = document.getElementById('periodSelect');
+        const dateRangeGroup = document.getElementById('dateRangeGroup');
+        const periodOptions = periodSelect.querySelectorAll('.option');
+        
+        periodOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                const selectedValue = this.getAttribute('data-value');
+                
+                // "사용자 지정" 선택 시에만 날짜 범위 입력 필드 표시
+                if (selectedValue === 'custom') {
+                    dateRangeGroup.classList.remove('hidden');
+                } else {
+                    dateRangeGroup.classList.add('hidden');
+                }
+            });
+        });
+    });
+
+    ////////// 브라우저 스크롤발생시 lnb 고정되기 
+
+    const lnb = document.querySelector('.lnb');
+    const TRIGGER = 64; // 스크롤 기준 px 값
+
+    window.addEventListener('scroll', () => {
+    const scrollY = window.scrollY || window.pageYOffset;
+
+        if (scrollY > TRIGGER) {
+            lnb.classList.add('scrolling');
+        } else {
+            lnb.classList.remove('scrolling');
+        }
+    });
+
+   ////////// 팝업 > 이미지 기본정보 컬렙스
+    document.addEventListener('DOMContentLoaded', () => {
+    const toggleButtons = document.querySelectorAll('.toggle-section');
+
+    toggleButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+        const collapsible = btn.closest('section').querySelector('.collapsible');
+        btn.classList.toggle('active');
+        collapsible.classList.toggle('collapsed');
+        });
+    });
+    });
+    </script>
+
+</body>
+
+
+</html>

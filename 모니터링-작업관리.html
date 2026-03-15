@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    
+    <title>AIFILTER 관리자페이지</title>
+
+    <meta name="description" content="AIFILTER 관리자 페이지">
+    <meta name="author" content="AIFILTER">
+    <meta name="robots" content="noindex, nofollow">
+
+    <!--material icon-->
+    <link rel="preload" href="./assets/fonts/material-symbols/material-symbols-outlined.woff2" as="font" type="font/woff2">
+    <link rel="preload" href="./assets/fonts/material-symbols/material-symbols-rounded.woff2" as="font" type="font/woff2">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/material-symbols.css" />
+    <link rel="stylesheet" type="text/css" href="assets/css/style-sy.css" />
+    <link rel="stylesheet" type="text/css" href="assets/css/style-jy.css" />
+
+
+    <!-- 파비콘 -->
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+</head>
+
+<body>
+    <!--header-->
+    <header class="flex-shrink-0">
+        <div class="flex items-center gap-5 border-r border-gray-200 pl-6 pr-10">
+            <div class="dropdown">
+                <button class="dropdown-btn btn btn-ghost icon-only" title="연동 사이트">
+                    <span class="material-symbols-rounded text-2xl">dataset_linked</span>
+                </button>
+                <ul class="dropdown-menu w-72">
+                    <li><a href="#" class="flex items-center gap-3"><img src="assets/images/AI데이터학습지원툴-아이콘.svg" width="22px"/> <span>AI 데이터 학습 지원 툴</span></a></li>
+                    <li><a href="#" class="flex items-center gap-3"><img src="assets/images/학습모델테스트페이지-아이콘.svg" width="22px"/> <span>학습 모델 테스트 페이지</span></a></li>
+                </ul>
+            </div> 
+            <div class="flex items-center gap-3">
+                <img src="assets/images/AF-logo.svg" width="146px" height="28px" alt="AF logo"/>
+                <span class="text-2xl mt-1">V2.0</span>
+            </div>
+        </div>
+        <ul class="gnb flex-1">
+            <li>
+                <a href="대시보드.html">
+                    <span class="menu-icon icon1"></span>
+                    <span>대시보드</span>
+                </a>
+            </li>
+            <li>
+                <a class="active" href="모니터링-작업관리.html">
+                    <span class="menu-icon icon2"></span>
+                    <span>모니터링</span>
+                </a>
+            </li>
+            <li>
+                <a href="정책관리-처리정책설정-이미지정책.html">
+                    <span class="menu-icon icon3"></span>
+                    <span>정책 관리</span>
+                </a>
+            </li>
+            <li>
+                <a href="환경설정-연동대상관리-APIKEY관리.html">
+                    <span class="menu-icon icon4"></span>
+                    <span>환경 설정</span>
+                </a>
+            </li>
+            <li>
+                <a href="시스템현황-자원관리.html">
+                    <span class="menu-icon icon5"></span>
+                    <span>시스템 관리</span>
+                </a>
+            </li>
+        </ul>
+        <div class="unb border-l border-gray-200 px-4">
+            <button class="btn btn-ghost relative" onclick="openPopover(event, 'popover-alert')" title="대기중">
+                <span class="text-3xl material-symbols-rounded">notifications</span>
+                <span class="absolute top-1 right-2 rounded-full bg-red-600 text-white font-bold text-xs px-1 py-0.5">99+</span>
+            </button>
+            <div class="dropdown">
+                <button class="dropdown-btn btn-ghost">
+                    <span class="text-3xl material-symbols-rounded text-neutral-600">account_circle</span>
+                    <span>슈퍼관리자님</span>
+                    <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                </button>
+                <ul class="dropdown-menu">
+                    <li class="btn-open-modal" data-modal="myinfoModal"><a href="#">정보 변경</a></li>
+                    <li><a href="#">메뉴얼 다운로드</a></li>
+                    <li><a href="#">로그아웃</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+    
+    <div class="wrap">
+        <!--lnb-->
+        <nav class="lnb">
+            <ul class="lnb-menu">
+                <li class="lnb-item active">
+                    <a href="모니터링-작업관리.html">작업 관리</a>
+                </li>
+                <li class="lnb-item expandable" data-toggle="expand">
+                    <a href="#">로그 조회</a>
+                    <ul class="lnb-submenu">
+                        <li class="lnb-subitem"><a href="모니터링-로그관리-이미지로그.html">이미지 로그</a></li>
+                        <li class="lnb-subitem"><a href="모니터링-로그관리-문서로그.html">문서 로그</a></li>
+                        <li class="lnb-subitem"><a href="모니터링-로그관리-텍스트로그.html">텍스트 로그</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+        <!--contents-->
+        <div class="contents-area">
+            <div class="contents-title-area">
+                <h3 class="text-2xl font-bold">작업 관리</h3>
+                <p class="flex-1 text-neutral-600">연동 대상 별 데이터 처리 현황을 통합적으로 조회 및 관리합니다.</p>
+                <nav class="breadcrumbs">
+                    <ol class="breadcrumbs-list">
+                        <li class="breadcrumbs-item">
+                            <a href="#" class="breadcrumbs-link"><span class="material-symbols-rounded text-lg">home</span></a>
+                        </li>
+                        <li class="breadcrumbs-item">
+                            <span class="breadcrumbs-current">모니터링</span>
+                        </li>
+                        <li class="breadcrumbs-item active">
+                            <span class="breadcrumbs-current">작업 관리</span>
+                        </li>
+                    </ol>
+                </nav>
+            </div>
+            <div class="contents-body-area">
+                <section class="w-80 flex flex-col">
+                    <div class="section-top">
+                        <h5>연동 대상 목록 </h5>
+                        <button class="btn btn-xs btn-ghost icon-only" title="새로고침"><span class="material-symbols-outlined text-lg">sync</span></button>
+                    </div>
+                    <div class="section-body slim-scrollbar">
+                        <div class="form-search mb-2">
+                            <input type="text" class="form-input w-full" placeholder="검색어를 입력하세요.">
+                            <button type="button" class="search-btn" aria-label="검색">
+                                <span class="material-symbols-outlined text-lg">search</span>
+                            </button>
+                        </div>
+                        <!--키카드 선택하지 않았을때 화면-->
+                        <!-- <div class="flex flex-col items-center justify-center flex-1 w-full">
+                            <p class="text-center text-neutral-500 my-20 text-lg">
+                                <span class="material-symbols-outlined block text-2xl mb-4">
+                                    shadow_add
+                                </span>
+                                등록된 연동 정보가 없습니다.<br>
+                                [환경설정 > API KEY]<br>
+                                설정에서 등록하세요.
+                            </p>
+                        </div> -->
+                        <div class="key-container relative">
+                            <div class="form-wrapper form-output">
+                                <div class="form-group">
+                                    <label class="form-label">API KEY</label>
+                                    <p class="font-bold">PCFILTER</p>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">연동 대상 정보 (IP)</label>
+                                    <p>PCFILTER (255.255.255.255)</p>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">최근 작업 일시</label>
+                                    <p>2025-07-28 00:00</p>
+                                </div>
+                            </div>
+                            <button class="absolute top-4 right-4 btn btn-xs btn-gray icon-only btn-open-modal" data-modal="settingModal" onclick="event.stopPropagation();" title="설정">
+                                <span class="material-symbols-rounded">settings</span>
+                            </button>
+                        </div>
+                        <div class="key-container relative">
+                            <div class="form-wrapper form-output">
+                                <div class="form-group">
+                                    <label class="form-label">API KEY</label>
+                                    <p class="font-bold">PCFILTER</p>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">연동 대상 정보 (IP)</label>
+                                    <p>PCFILTER (255.255.255.255)</p>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">최근 작업 일시</label>
+                                    <p >2025-07-28 00:00</p>
+                                </div>
+                            </div>
+                            <button class="absolute top-4 right-4 btn btn-xs btn-gray icon-only btn-open-modal" data-modal="settingModal" onclick="event.stopPropagation();" title="설정">
+                                <span class="material-symbols-rounded">settings</span>
+                            </button>
+                        </div>
+                        <div class="key-container active relative">
+                            <div class="form-wrapper form-output">
+                                <div class="form-group">
+                                    <label class="form-label">API KEY</label>
+                                    <p class="font-bold">PCFILTER</p>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">연동 대상 정보 (IP)</label>
+                                    <p>PCFILTER (255.255.255.255)</p>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">최근 작업 일시</label>
+                                    <p>2025-07-28 00:00</p>
+                                </div>
+                            </div>
+                            <button class="absolute top-4 right-4 btn btn-xs btn-gray icon-only btn-open-modal" data-modal="settingModal" onclick="event.stopPropagation();" title="설정">
+                                <span class="material-symbols-rounded">settings</span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+                <section class="flex-1 flex flex-col">
+                    <div class="section-top">
+                        <h5>데이터 조회</h5>
+                        <button class="btn btn-xs btn-ghost icon-only" title="새로고침"><span class="material-symbols-outlined text-lg">sync</span></button>
+                    </div>
+                    <!-- 키카드 선택하지 않았을때 화면
+                    <div class="flex flex-col items-center justify-center flex-1 w-full">
+                    <p class="text-center text-neutral-500 my-20 text-xl">
+                        <span class="material-symbols-outlined block text-3xl mb-4">
+                            fact_check
+                        </span>
+                        데이터 조회할 연동 대상을 선택하세요.
+                    </p>
+                    </div> -->
+                    <div class="section-body">
+                        <div class="body-title flex justify-between items-center mb-1">
+                            <div class="flex items-center gap-1">
+                                <h6 class="text-xl font-bold text-neutral-900">PCFILTER</h6>
+                                <div class="tooltip-container">
+                                    <span class="btn-xs btn-ghost icon-only flex" data-tooltip="전체 연동대상 목록을 여기에 <br>뿌려준다고?">
+                                        <span class="material-symbols-outlined cursor-pointer">info</span>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gradient-text">
+                                <span class="text-sm font-bold ">연동이 진행 중 입니다.</span>
+                                <span class="material-symbols-rounded text-xl">auto_awesome</span>
+                            </div>
+                        </div>
+                        <div class="flex gap-1 overflow-visible">
+                            <div class="form-select">
+                                <div class="selected selected-sm" tabindex="0">
+                                    <div class="selected-value">유형 구분</div>
+                                    <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                                </div>
+                                <ul class="options">
+                                    <li class="option-title">유형 구분</li>
+                                    <li class="option" data-value="opt1">전체</li>
+                                    <li class="option" data-value="opt2">이미지</li>
+                                    <li class="option" data-value="opt3">문서</li>
+                                    <li class="option" data-value="opt3">텍스트</li>
+                                </ul>
+                            </div>
+                            <div class="form-select">
+                                <div class="selected selected-sm" tabindex="0">
+                                    <div class="selected-value">처리 현황</div>
+                                    <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                                </div>
+                                <ul class="options">
+                                    <li class="option-title">처리 현황</li>
+                                    <li class="option" data-value="opt1">전체</li>
+                                    <li class="option" data-value="opt2">대기중 대기중대기중대기중대기중</li>
+                                    <li class="option" data-value="opt3">처리중</li>
+                                    <li class="option" data-value="opt3">완료</li>
+                                    <li class="option" data-value="opt3">실패</li>
+                                </ul>
+                            </div>
+                            <div class="form-search form-search-sm w-64">
+                                <input type="text" class="form-input w-full" placeholder="검색어를 입력하세요.">
+                                <button type="button" class="search-btn" aria-label="검색">
+                                    <span class="material-symbols-outlined text-lg">search</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="table-wrap slim-scrollbar">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>요청 일시</th>
+                                        <th>데이터 명</th>
+                                        <th>유형 구분</th>
+                                        <th>처리 현황</th>
+                                        <th>데이터 크기</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>2025-10-17</td>
+                                        <td class="text-ellipsis">데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명</td>
+                                        <td>이미지</td>
+                                        <td>
+                                            <a href="#" class="btn-open-popover" onclick="openPopover(event, 'popover-Processing')" title="처리중"> 
+                                                <span class="text-emerald-500 font-bold underline">처리중</span>
+                                            </a>
+                                        </td>
+                                        <td>20KB</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2025-10-17</td>
+                                        <td class="text-ellipsis">데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명</td>
+                                        <td>문서</td>
+                                        <td>
+                                            <a href="#"><span class="text-neutral-800 font-bold underline">완료</span></a>
+                                        </td>
+                                        <td>20KB</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2025-10-17</td>
+                                        <td class="text-ellipsis">데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명</td>
+                                        <td>이미지</td>
+                                        <td>
+                                            <a href="모니터링-이미지로그.html"><span class="text-neutral-800 font-bold underline">완료</span></a>
+                                        </td>
+                                        <td>20KB</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2025-10-17</td>
+                                        <td class="text-ellipsis">데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명</td>
+                                        <td>-</td>
+                                        <td>
+                                             <a href="#" class="btn-open-popover" onclick="openPopover(event, 'popover-Failed')" title="실패"> 
+                                                <span class="text-red-500 font-bold underline">실패</span>
+                                            </a>
+                                        </td>
+                                        <td>20KB</td>
+                                    </tr>
+                                    <tr class="no-hover bg-neutral-100 text-neutral-600 text-sm">
+                                        <td colspan="5" class="w-full"><span class="text-red-500">실패사유 : </span>지원하지 않는 처리조건 (업로드된 차일이 AIFILTER에서 처리할 수 없는 조건 일 시)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2025-10-17</td>
+                                        <td class="text-ellipsis">데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명</td>
+                                        <td>이미지</td>
+                                        <td>
+                                            <a href="#" class="btn-open-popover" onclick="openPopover(event, 'popover-Pending')" title="대기중"> 
+                                                <span class="text-slate-400 font-bold underline">대기중</span>
+                                            </a>
+                                        </td>
+                                        <td>20KB</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2025-10-17</td>
+                                        <td class="text-ellipsis">데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명</td>
+                                        <td>이미지</td>
+                                        <td>
+                                            <a href="#" class="btn-open-popover" onclick="openPopover(event, 'popover-Pending')" title="대기중"> 
+                                                <span class="text-slate-400 font-bold underline">대기중</span>
+                                            </a>
+                                        </td>
+                                        <td>20KB</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2025-10-17</td>
+                                        <td class="text-ellipsis">데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명</td>
+                                        <td>이미지</td>
+                                        <td>
+                                            <a href="#" class="btn-open-popover" onclick="openPopover(event, 'popover-Pending')" title="대기중"> 
+                                                <span class="text-slate-400 font-bold underline">대기중</span>
+                                            </a>
+                                        </td>
+                                        <td>20KB</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2025-10-17</td>
+                                        <td class="text-ellipsis">데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명</td>
+                                        <td>이미지</td>
+                                        <td>
+                                            <a href="#" class="btn-open-popover" onclick="openPopover(event, 'popover-Pending')" title="대기중"> 
+                                                <span class="text-slate-400 font-bold underline">대기중</span>
+                                            </a>
+                                        </td>
+                                        <td>20KB</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- 정보 변경 모달 -->
+    <div class="modal" id="myinfoModal" hidden>
+        <div class="modal-overlay"></div>
+
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <div class="flex items-center">
+                    <h2 class="modal-title">정보 변경<h2>
+                </div>
+                <button class="btn btn-ghost icon-only modal-close" aria-label="닫기">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="modal-body flex flex-col mb-4">
+                <div class="form-wrapper">
+                    <div class="form-group">
+                        <label class="form-label">아이디<span class="text-red-500 ml-1">*</span></label>
+                        <input type="text" class="form-input" placeholder="jirankim" disabled>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">이름<span class="text-red-500 ml-1">*</span></label>
+                        <input type="text" class="form-input" placeholder="이름을 입력하세요.">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">연락처</label>
+                        <input type="text" class="form-input success" placeholder="예:010-0000-0000">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">이메일<span class="text-red-500 ml-1">*</span></label>
+                        <input type="text" class="form-input error" placeholder="이메일을 입력하세요.">
+                        <span class="error-msg">이메일을 입력해주세요.</span>
+                    </div>             
+                </div>
+            </div>
+            <div class="modal-footer flex justify-end gap-2">
+            <button class="btn btn-outline btn-gray"  onclick="document.getElementById('myinfoModal').hidden=true"><span class="material-symbols-outlined">close</span>취소</button>
+            <button class="btn btn-outline btn-orange"><span class="material-symbols-outlined">check</span>확인</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!--알림창 팝오버  -->
+    <div class="popover-overlay" id="popover-alert">
+        <div class="popover-container w-96 px-5 py-5">
+            <div class="flex items-center justify-between text-sm font-bold gap-2 mb-2">
+                <h2 class="modal-title">알림<h2>
+                <button class="btn btn-ghost icon-only modal-close" aria-label="닫기" onclick="closePopover('popover-alert')">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+                
+            <!-- 수신된 알람이 없을때 -->
+            <!-- <div class= " alldelete-alert flex flex-col items-center justify-center flex-1 w-full">
+                <p class="text-center text-neutral-500 mt-4 mb-6 text-base">
+                    <span class="material-symbols-outlined block text-xl mb-4">chat</span>
+                    수신된 알림 목록이 없습니다.
+                </p>
+            </div> -->
+            <ul class="alert-list grid gap-1 text-sm">
+                <li class="border-b border-t border-gray-100 w-full py-2 px-1">
+                    <span class="badge badge-sm badge-blue mr-1">연동 대상 정보</span>
+                    최대 10개씩 보입니다.
+                </li>
+                <li class="border-b border-gray-100 w-full py-2 px-1">
+                    <span class="badge badge-sm badge-blue mr-1">연동 대상 정보</span>
+                    [NER객체] [999+건] 검출
+                </li>
+                <li class="border-b border-gray-100 w-full py-2 px-1">
+                    <span class="badge badge-sm badge-orange mr-1">엔진 명</span>
+                    장애 발생 [999+분] 미동작
+                </li>
+                <li class="border-b border-gray-100 w-full py-2 px-1">
+                    <span class="badge badge-sm badge-orange mr-1">엔진 명</span>
+                    장애 발생 [100%] 사용률 초과
+                </li>
+                <li class="border-b border-gray-100 w-full py-2 px-1">
+                    <span class="badge badge-sm badge-green mr-1">시스템 명</span>
+                    장애 발생 [999+분] 미동작
+                </li>
+                <li class="border-b border-gray-100 w-full py-2 px-1">
+                    <span class="badge badge-sm badge-green mr-1">시스템 명</span>
+                    장애 발생 [100%] 사용률 초과
+                </li>
+                <li class="border-b border-gray-100 w-full py-2 px-1">
+                    <span class="badge badge-sm badge-green mr-1">시스템 명</span>
+                    장애 발생 [100%] 사용률 초과
+                </li>
+                <li class="border-b border-gray-100 w-full py-2 px-1">
+                    <span class="badge badge-sm badge-green mr-1">시스템 명</span>
+                    장애 발생 [100%] 사용률 초과
+                </li>
+                <li class="border-b border-gray-100 w-full py-2 px-1">
+                    <span class="badge badge-sm badge-green mr-1">시스템 명</span>
+                    장애 발생 [100%] 사용률 초과
+                </li>
+                <li class="border-b border-gray-100 w-full py-2 px-1">
+                    <span class="badge badge-sm badge-green mr-1">시스템 명</span>
+                    장애 발생 [100%] 사용률 초과
+                </li>
+            </ul>
+            
+            <div class="flex justify-between gap-2 mt-6">
+                <button class="btn btn-sm btn-gray btn-open-modal" onclick="openPopover(event, 'alert-delete')" aria-label="전체 삭제">
+                    <span class="material-symbols-outlined">delete</span>
+                    알림 전체 삭제
+                </button>
+                <div>
+                    <button class="btn btn-sm btn-outline btn-gray">
+                        이전
+                    </button>                
+                    <button class="btn btn-sm btn-outline btn-gray">
+                        다음
+                    </button>
+                </div>
+            </div> 
+        </div>
+    </div>
+
+    <!--알림 팝오버 전체삭제 -->
+    <div class="popover-overlay" id="alert-delete">
+        <div class="popover-container w-80">
+            <div class="flex items-center text-lg font-bold px-5 pt-5 gap-2">
+                <span class="material-symbols-outlined text-xl">delete</span>
+                <span>알림 전체 삭제</span>
+            </div>
+            <div class="popover-content -mt-2">
+                <p class="text-sm">모든 알림을 삭제하시겠습니까?</p>
+                <div class="flex justify-end gap-2 mt-6">
+                    <button class="btn-cancel btn btn-sm btn-outline btn-gray" onclick="closePopover('alert-delete')">
+                        <span class="material-symbols-outlined">close</span>
+                        취소
+                    </button>
+                    <button class="btn-confirm btn btn-sm btn-outline btn-orange">
+                        <span class="material-symbols-outlined">check</span>
+                        확인
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- API 키 설정 모달 -->
+    <div class="modal " id="settingModal" hidden>
+        <div class="modal-overlay"></div>
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h2 class="modal-title mr-2">처리 설정</h2>
+                <button class="btn btn-xs btn-ghost icon-only" title="새로고침"><span class="material-symbols-outlined text-xl">sync</span></button>
+                <span class="text-neutral-500 text-xs ml-auto">최종 저장 일자 : 2025-07-09 12:12:31</span>
+                <button class="btn btn-ghost icon-only modal-close" aria-label="닫기">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <section class="policy-section border-b border-gray-200 pb-4">
+                    <div class="flex items-center gap-4 mb-3">
+                        <p class="text-base font-bold text-neutral-800 leading-5">이미지 처리</p>
+                        <label class="toggle-switch">
+                            <input type="checkbox" class="section-toggle">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="doc-content">
+                        <div class="form-group mb-3">
+                            <label class="form-label">이미지 정책 설정</label>
+                            <div class="form-select">
+                                <div class="selected" tabindex="0">
+                                    <div class="selected-value">기본 정책</div>
+                                    <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                                </div>
+                                <ul class="options">
+                                    <li class="option-title">기본 정책</li>
+                                    <li class="option" data-value="opt1">옵션1</li>
+                                    <li class="option" data-value="opt1">옵션1</li>
+                                    <li class="option" data-value="opt1">옵션1</li>
+                                    <li class="option" data-value="opt1">옵션1</li>
+                                    <li class="option" data-value="opt1">옵션1</li>
+                                    <li class="option" data-value="opt1">옵션1</li>
+                                    <li class="option" data-value="opt1">옵션1</li>
+                                    <li class="option" data-value="opt1">옵션1</li>
+                                    <li class="option" data-value="opt1">옵션1</li>
+                                    <li class="option" data-value="opt1">옵션1</li>
+                                    <li class="option" data-value="opt1">옵션1</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="sub-toggle-area flex items-center">
+                            <div class="form-group w-56">
+                                <label class="form-label">비식별 처리</label>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" class="sub-toggle">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="sub-content border border-neutral-200 rounded-md py-4 px-4 flex gap-10 w-full bg-neutral-10">
+                                <label class="custom-radio">
+                                    <input type="radio" name="options">
+                                    <span class="radio-mark"></span>
+                                    <span class="radio-label">마스킹</span>
+                                </label>
+                                <label class="custom-radio">
+                                    <input type="radio" name="options">
+                                    <span class="radio-mark"></span>
+                                    <span class="radio-label">블랙박스</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="policy-section border-b border-gray-200 py-4" id="docSection">
+                    <div class="flex items-center gap-4 mb-3">
+                        <p class="text-base font-bold text-neutral-800 leading-5">문서 처리</p>
+                        <label class="toggle-switch">
+                            <input type="checkbox" class="section-toggle">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="doc-content">
+                        <div class="form-group mb-3">
+                            <label class="form-label">문서 정책 설정</label>
+                            <div class="flex items-center gap-1">
+                                <div class="form-select flex-1">
+                                    <div class="selected" tabindex="0">
+                                        <div class="selected-value">기본 정책</div>
+                                        <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                                    </div>
+                                    <ul class="options">
+                                        <li class="option-title">기본 정책</li>
+                                        <li class="option" data-value="opt1">옵션1</li>
+                                    </ul>
+                                </div>
+                                <button class="btn btn-gray icon-only flex-shrink-0">
+                                    <span class="material-symbols-outlined">search</span>
+                                </button> 
+                            </div>
+                        </div>
+                        <div class="sub-toggle-area flex items-center mb-2">
+                            <div class="form-group w-56">
+                                <label class="form-label">문서 비식별 처리</label>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" class="sub-toggle">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="sub-content border border-neutral-200 rounded-md py-4 px-4 flex gap-10 w-full bg-neutral-10">
+                                <label class="custom-radio">
+                                    <input type="radio" name="options">
+                                    <span class="radio-mark"></span>
+                                    <span class="radio-label">마스킹</span>
+                                </label>
+                                <label class="custom-radio">
+                                    <input type="radio" name="options">
+                                    <span class="radio-mark"></span>
+                                    <span class="radio-label">블랙박스</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="sub-toggle-area flex items-center">
+                            <div class="form-group w-56">
+                                <label class="form-label">문서 내 이미지 비식별 처리</label>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" class="sub-toggle">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="sub-content border border-neutral-200 rounded-md py-4 px-4 flex gap-10 w-full bg-neutral-10">
+                                <label class="custom-radio">
+                                    <input type="radio" name="options">
+                                    <span class="radio-mark"></span>
+                                    <span class="radio-label">마스킹</span>
+                                </label>
+                                <label class="custom-radio">
+                                    <input type="radio" name="options">
+                                    <span class="radio-mark"></span>
+                                    <span class="radio-label">하이라이트</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </section>
+                <section class="policy-section pt-4">
+                    <div class="flex items-center gap-4 mb-3">
+                        <p class="text-base font-bold text-neutral-800 leading-5">텍스트 처리</p>
+                        <label class="toggle-switch">
+                            <input type="checkbox" class="section-toggle">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="doc-content">
+                        <div class="form-group mb-3">
+                            <label class="form-label">텍스트 정렬 설정</label>
+                            <div class="flex items-center gap-1">
+                                <div class="form-select flex-1">
+                                    <div class="selected" tabindex="0">
+                                        <div class="selected-value">기본 정책</div>
+                                        <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                                    </div>
+                                    <ul class="options">
+                                        <li class="option-title">기본 정책</li>
+                                        <li class="option" data-value="opt1">옵션1</li>
+                                    </ul>
+                                </div>
+                                <button class="btn btn-gray icon-only flex-shrink-0">
+                                    <span class="material-symbols-outlined">search</span>
+                                </button> 
+                            </div>
+                        </div>
+                        <div class="sub-toggle-area flex items-center mb-2">
+                            <div class="form-group w-56">
+                                <label class="form-label">비식별 처리</label>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" class="sub-toggle">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="sub-content border border-neutral-200 rounded-md py-4 px-4 w-full bg-neutral-10">
+                                <div class="flex items-start justify-between">
+                                    <label class="custom-radio whitespace-nowrap">
+                                        <input type="radio" name="options" id="maskingOption">
+                                        <span class="radio-mark"></span>
+                                        <span class="radio-label">마스킹</span>
+                                    </label>
+                                    <label class="custom-radio whitespace-nowrap">
+                                        <input type="radio" name="options" id="deleteOption">
+                                        <span class="radio-mark"></span>
+                                        <span class="radio-label">삭제</span>
+                                    </label>
+                                    <label class="custom-radio whitespace-nowrap w-20">
+                                        <input type="radio" name="options" checked id="replaceOption">
+                                        <span class="radio-mark"></span>
+                                        <span class="radio-label">치환</span>
+                                    </label>
+                                </div>
+                                <div class="replaceInput mt-1 ml-auto" style="width: fit-content;">
+                                    <input type="text" class="form-input form-input-sm w-20 text-center" placeholder="###">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            <div class="modal-footer">
+            <button class="btn btn-orange"><span class="material-symbols-outlined">check</span>저장</button>
+            </div>
+        </div>
+    </div>
+
+    <!--라밸링 등록 팝오버 처리중 -->
+    <div class="popover-overlay" id="popover-Processing">
+        <div class="popover-container w-80">
+            <div class="flex items-center text-lg font-bold px-5 pt-5 gap-2">
+                <span class="badge badge-green">처리중</span>
+            </div>
+            <div class="popover-content -mt-2 px-5">
+                <p class="text-sm">
+                    처리 시작 일시 : 
+                    <b class="text-neutral-800">2025-10-31 10:32</b>
+                </p>
+                <div class="flex justify-end gap-2 mt-6">
+                    <button class="btn btn-sm btn-outline btn-orange" onclick="closePopover('popover-Processing')">
+                        <span class="material-symbols-outlined">check</span>
+                        확인
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--라밸링 등록 팝오버 실패 -->
+    <div class="popover-overlay" id="popover-Failed">
+        <div class="popover-container w-80">
+            <div class="flex items-center text-lg font-bold px-5 pt-5 gap-2">
+                <span class="badge badge-red">실패</span>
+            </div>
+            <div class="popover-content -mt-2 px-5">
+                <p class="text-sm mb-2">
+                    실패 사유 : 
+                    <b class="text-neutral-800"><b class="text-red-600">코드001</b><br>
+                        지원하지 않는 처리 조건
+                        업로드된 파일이 AIFILTER에서 처리할 수 없는 조건입니다.<br>
+                        (데이터 크기, 잘못된 포멧 등)
+                    </b>
+                </p>
+                <p class="text-sm">
+                    처리 시작 일시 : 
+                    <b class="text-neutral-800">2025-10-31 10:32</b>
+                </p>
+                <div class="flex justify-end gap-2 mt-6">
+                    <button class="btn btn-sm btn-outline btn-orange" onclick="closePopover('popover-Failed')">
+                        <span class="material-symbols-outlined">check</span>
+                        확인
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--라밸링 등록 팝오버 처리중 -->
+    <div class="popover-overlay" id="popover-Pending">
+        <div class="popover-container w-80">
+            <div class="flex items-center text-lg font-bold px-5 pt-5 gap-2">
+                <span class="badge badge-gray">대기중</span>
+            </div>
+            <div class="popover-content -mt-2 px-5">
+                <p class="text-sm">
+                    대기 시작 일시 : 
+                    <b class="text-neutral-800">2025-10-31 10:32</b>
+                </p>
+                <div class="flex justify-end gap-2 mt-6">
+                    <button class="btn btn-sm btn-outline btn-orange" onclick="closePopover('popover-Pending')">
+                        <span class="material-symbols-outlined">check</span>
+                        확인
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const radioButtons = document.querySelectorAll('input[name="options"]');
+            const replaceInput = document.querySelector('.replaceInput');
+            
+            if (radioButtons.length > 0 && replaceInput) {
+                radioButtons.forEach(radio => {
+                    radio.addEventListener('change', function() {
+                        if (this.id === 'replaceOption') {
+                            replaceInput.style.display = 'block';
+                        } else {
+                            replaceInput.style.display = 'none';
+                        }
+                    });
+                });
+            }
+        });
+
+        //--------처리설정 토글 작동
+        document.querySelectorAll('.policy-section').forEach((section, index) => {
+            const sectionToggle = section.querySelector('.section-toggle');
+            const docContent = section.querySelector('.doc-content');
+
+            // ✅ 첫 번째 섹션은 기본 ON
+            if (index === 0) {
+                sectionToggle.checked = true;
+                docContent.classList.add('active');
+            }
+
+            // 섹션 열기/닫기
+            sectionToggle?.addEventListener('change', () => {
+                docContent.classList.toggle('active', sectionToggle.checked);
+            });
+
+            // 🔹 모든 하위 토글 반복
+            const subToggles = section.querySelectorAll('.sub-toggle');
+
+            subToggles.forEach(toggle => {
+                const subContent = toggle.closest('.sub-toggle-area')?.querySelector('.sub-content');
+                if (!subContent) return;
+
+                // 초기상태 설정
+                if (toggle.checked) {
+                subContent.classList.add('active');
+                } else {
+                subContent.classList.remove('active');
+                }
+
+                // 토글 이벤트
+                toggle.addEventListener('change', () => {
+                if (toggle.checked) {
+                    subContent.classList.add('active');
+                } else {
+                    subContent.classList.remove('active');
+                }
+                });
+            });
+        });
+
+
+
+
+
+    </script>
+<script src="assets/js/common.js"></script>
+
+</body>
+
+
+</html>

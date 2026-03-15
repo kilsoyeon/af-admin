@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    
+    <title>AIFILTER 관리자페이지</title>
+
+    <meta name="description" content="AIFILTER 관리자 페이지">
+    <meta name="author" content="AIFILTER">
+    <meta name="robots" content="noindex, nofollow">
+
+    <!--material icon-->
+    <link rel="preload" href="./assets/fonts/material-symbols/material-symbols-outlined.woff2" as="font" type="font/woff2">
+    <link rel="preload" href="./assets/fonts/material-symbols/material-symbols-rounded.woff2" as="font" type="font/woff2">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/material-symbols.css" />
+    <link rel="stylesheet" type="text/css" href="assets/css/style-sy.css" />
+    <link rel="stylesheet" type="text/css" href="assets/css/style-jy.css" />
+
+    <!-- 파비콘 -->
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="flex w-full">
+        <div class="flex items-center gap-5 border-r border-gray-200 pl-6 pr-10">
+            <button class="btn btn-ghost icon-only">
+                <span class="material-symbols-rounded">dataset_linked</span>
+            </button>
+            <div class="flex items-center gap-3">
+                <img src="assets/images/AF-logo.svg" width="146px" height="28px" alt="AF logo"/>
+                <span class="text-2xl mt-1">V2.0</span>
+            </div>
+        </div>
+        
+        <ul class="gnb flex-1">
+            <li>
+                <a href="대시보드.html">
+                    <span class="menu-icon icon1"></span>
+                    <span>대시보드</span>
+                </a>
+            </li>
+            <li>
+                <a href="모니터링-작업관리.html">
+                    <span class="menu-icon icon2"></span>
+                    <span>모니터링</span>
+                </a>
+            </li>
+            <li>
+                <a class="active" href="정책관리-처리정책설정-이미지정책.html">
+                    <span class="menu-icon icon3"></span>
+                    <span>정책 관리</span>
+                </a>
+            </li>
+            <li>
+                <a href="환경설정-연동대상관리-APIKEY관리.html">
+                    <span class="menu-icon icon4"></span>
+                    <span>환경 설정</span>
+                </a>
+            </li>
+            <li>
+                <a href="시스템현황-자원관리.html">
+                    <span class="menu-icon icon5"></span>
+                    <span>시스템 관리</span>
+                </a>
+            </li>
+        </ul>
+        
+        <div class="unb border-l border-gray-200 px-4">
+            <button class="btn btn-ghost relative">
+                <span class="text-3xl material-symbols-rounded">notifications</span>
+                <span class="absolute top-1 right-2 rounded-full bg-red-600 text-white font-bold text-xs px-1 py-0.5">99</span>
+            </button>
+            <div class="dropdown">
+                <button class="dropdown-btn btn-ghost">
+                    <span class="text-3xl material-symbols-rounded text-neutral-600">account_circle</span>
+                    <span>슈퍼관리자님</span>
+                    <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                </button>
+                <ul class="dropdown-menu">
+                    <li><a href="#">내 정보</a></li>
+                    <li><a href="#">비밀번호 변경</a></li>
+                    <li><a href="#">로그아웃</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Wrap -->
+    <div class="wrap">
+        <!-- LNB -->
+        <nav class="lnb">
+            <ul class="lnb-menu">
+                <li class="lnb-item expandable" data-toggle="expand">
+                    <a href="#">처리 정책 설정</a>
+                    <ul class="lnb-submenu">
+                        <li class="lnb-subitem"><a href="정책관리-처리정책설정-이미지정책.html">이미지 정책</a></li>
+                        <li class="lnb-subitem"><a href="정책관리-처리정책설정-문서정책.html">문서 정책</a></li>
+                        <li class="lnb-subitem"><a href="정책관리-처리정책설정-텍스트정책.html">텍스트 정책</a></li>
+                    </ul>
+                </li>
+                <li class="lnb-item expandable active expanded" data-toggle="expand">
+                    <a href="#">검사 정책 설정</a>
+                    <ul class="lnb-submenu">
+                        <li class="lnb-subitem"><a href="정책관리-검사정책설정-개인민감정보정책.html">개인/민감 정보 정책</a></li>
+                        <li class="lnb-subitem"><a href="정책관리-검사정책설정-사용자패턴정책.html">사용자 패턴 정책</a></li>
+                        <li class="lnb-subitem active"><a href="정책관리-검사정책설정-AINER.html">AI NER 정책</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+        
+        <!-- Contents Area -->
+        <div class="contents-area overflow-y-visible">
+            <!-- Page Header -->
+            <div class="contents-title-area">
+                <button class="btn btn-sm btn-outline btn-gray icon-only"  onclick="location.href='정책관리-검사정책설정-AINER.html'">
+                    <span class="material-symbols-outlined">chevron_left</span>
+                </button>
+                <h3 class="text-2xl font-bold">AI NER 정책 등록</h3>
+            </div>
+            
+            <!-- Section -->
+            <section class="overflow-y-visible w-2-3">                
+                <div class="section-body">
+                    <!-- 정책명 입력 -->
+                    <div class="flex items-center border-b border-neutral-200 pb-4 mb-4">
+                        <label class="font-bold w-24">정책 명 <span class="text-red-500 ml-1">*</span></label>
+                        <div class="flex items-center gap-2">
+                            <input type="text" class="form-input w-64" placeholder="정책 명을 입력하세요.">
+                            <button class="btn btn-outline btn-gray">중복 확인</button>
+                        </div>
+                        <!-- <div class="flex items-center gap-2">
+                            <input type="text" class="form-input success w-64" value="기본 정책">
+                            <button class="btn btn-outline btn-green">확인 완료</button>
+                        </div> -->
+                    </div>
+             
+                    <!-- 패턴 설정 -->
+                    <div class="toggle-container">
+                        <div class="flex items-center mb-3">
+                            <h6 class="text-neutral-800 text-base font-bold mr-8">패턴 설정</h6>
+                            <label class="custom-checkbox">
+                                <input type="checkbox">
+                                <span class="checkbox-mark"></span>
+                                <span class="checkbox-label">전체 선택</span>
+                            </label>
+                        </div>
+                        <div class="flex-wrap gap-2 p-4 bg-neutral-50 border border-neutral-200 rounded-md flex items-center">
+                            <label class="chip-checkbox">
+                                <input type="checkbox">
+                                <span class="chip-label w-44 py-4 justify-center">
+                                    <span class="check-icon"><span class="material-symbols-outlined">check</span></span>
+                                    <span>사람 이름</span>
+                                </span>
+                            </label>
+                            <label class="chip-checkbox">
+                                <input type="checkbox" checked>
+                                <span class="chip-label w-44 py-4 justify-center">
+                                    <span class="check-icon"><span class="material-symbols-outlined">check</span></span>
+                                    <span>학문 분야 이론</span>
+                                </span>
+                            </label>
+                            <label class="chip-checkbox">
+                                <input type="checkbox" checked>
+                                <span class="chip-label w-44 py-4 justify-center">
+                                    <span class="check-icon"><span class="material-symbols-outlined">check</span></span>
+                                    <span>인공 창조 대상물</span>
+                                </span>
+                            </label>
+                            <label class="chip-checkbox">
+                                <input type="checkbox" checked>
+                                <span class="chip-label w-44 py-4 justify-center">
+                                    <span class="check-icon"><span class="material-symbols-outlined">check</span></span>
+                                    <span>기관/단체</span>
+                                </span>
+                            </label>
+                            <label class="chip-checkbox">
+                                <input type="checkbox" checked>
+                                <span class="chip-label w-44 py-4 justify-center">
+                                    <span class="check-icon"><span class="material-symbols-outlined">check</span></span>
+                                    <span>지역 명</span>
+                                </span>
+                            </label>
+                            <label class="chip-checkbox">
+                                <input type="checkbox">
+                                <span class="chip-label w-44 py-4 justify-center">
+                                    <span class="check-icon"><span class="material-symbols-outlined">check</span></span>
+                                    <span>문명 및 문화</span>
+                                </span>
+                            </label>
+                            <label class="chip-checkbox">
+                                <input type="checkbox" >
+                                <span class="chip-label w-44 py-4 justify-center">
+                                    <span class="check-icon"><span class="material-symbols-outlined">check</span></span>
+                                    <span>날짜</span>
+                                </span>
+                            </label>
+                            <label class="chip-checkbox">
+                                <input type="checkbox" >
+                                <span class="chip-label w-44 py-4 justify-center">
+                                    <span class="check-icon"><span class="material-symbols-outlined">check</span></span>
+                                    <span>시간</span>
+                                </span>
+                            </label>
+                            <label class="chip-checkbox">
+                                <input type="checkbox" >
+                                <span class="chip-label w-44 py-4 justify-center">
+                                    <span class="check-icon"><span class="material-symbols-outlined">check</span></span>
+                                    <span>숫자</span>
+                                </span>
+                            </label>
+                            <label class="chip-checkbox">
+                                <input type="checkbox" >
+                                <span class="chip-label w-44 py-4 justify-center">
+                                    <span class="check-icon"><span class="material-symbols-outlined">check</span></span>
+                                    <span>특정 사건 명칭 행사</span>
+                                </span>
+                            </label>
+                            <label class="chip-checkbox">
+                                <input type="checkbox" >
+                                <span class="chip-label w-44 py-4 justify-center">
+                                    <span class="check-icon"><span class="material-symbols-outlined">check</span></span>
+                                    <span>동물</span>
+                                </span>
+                            </label>
+                            <label class="chip-checkbox">
+                                <input type="checkbox" >
+                                <span class="chip-label w-44 py-4 justify-center">
+                                    <span class="check-icon"><span class="material-symbols-outlined">check</span></span>
+                                    <span>식물</span>
+                                </span>
+                            </label>
+                            <label class="chip-checkbox">
+                                <input type="checkbox" >
+                                <span class="chip-label w-44 py-4 justify-center">
+                                    <span class="check-icon"><span class="material-symbols-outlined">check</span></span>
+                                    <span>금속 및 화학 물질</span>
+                                </span>
+                            </label>
+                            <label class="chip-checkbox">
+                                <input type="checkbox" >
+                                <span class="chip-label w-44 py-4 justify-center">
+                                    <span class="check-icon"><span class="material-symbols-outlined">check</span></span>
+                                    <span>의학 IT 용어</span>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 저장 버튼 -->
+                    <div class="section-footer flex justify-end gap-2 mt-10">
+                        <button class="btn btn-gray">
+                            <span class="material-symbols-outlined">close</span>취소
+                        </button>
+                        <button class="btn btn-orange">
+                            <span class="material-symbols-outlined">check</span>등록
+                        </button>
+                        <button class="btn btn-orange">
+                            <span class="material-symbols-outlined">check</span>수정
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/toast.js"></script>
+
+    <script>
+        
+    function toggleControls(elements, enable) {
+        elements.forEach(el => el.classList?.contains('form-select') ? el.classList.toggle('disabled', !enable) : el.disabled = !enable);
+    }
+
+    document.querySelectorAll('.toggle-input').forEach(toggle => {
+        toggle.addEventListener('change', () => {
+            if (toggle.classList.contains('toggle-sub')) {
+                // 서브 토글 - 해당 row만
+                toggleControls(toggle.closest('.sub-toggle-row').querySelectorAll('select, button, input:not(.toggle-sub), .form-select'), toggle.checked);
+            } else if (toggle.classList.contains('toggle-parent')) {
+                // 부모 토글 - 전체 box + 자식 상태 복원 + 섹션 숨김
+                const box = toggle.closest('.setting-group')?.querySelector('.setting-box');
+                if (box) {
+                    box.classList.toggle('opacity-50', !toggle.checked);
+                    box.classList.toggle('pointer-events-none', !toggle.checked);
+                    if (toggle.checked) {
+                        box.querySelectorAll('.toggle-sub').forEach(sub => {
+                            toggleControls(sub.closest('.sub-toggle-row').querySelectorAll('select, button, input:not(.toggle-sub), .form-select'), sub.checked);
+                        });
+                    }
+                }
+                toggle.closest('.toggle-container').nextElementSibling?.classList.toggle('hidden', !toggle.checked);
+            } else {
+                // 일반 토글
+                const box = toggle.closest('.setting-group')?.querySelector('.setting-box');
+                if (box) {
+                    box.classList.toggle('opacity-50', !toggle.checked);
+                    box.classList.toggle('pointer-events-none', !toggle.checked);
+                    toggleControls(box.querySelectorAll('input, .form-select'), toggle.checked);
+                }
+            }
+        });
+    });
+
+    ////////// 브라우저 스크롤발생시 lnb 고정되기 
+
+    const lnb = document.querySelector('.lnb');
+    const TRIGGER = 64; // 스크롤 기준 px 값
+
+    window.addEventListener('scroll', () => {
+    const scrollY = window.scrollY || window.pageYOffset;
+
+        if (scrollY > TRIGGER) {
+            lnb.classList.add('scrolling');
+        } else {
+            lnb.classList.remove('scrolling');
+        }
+    });
+    
+    </script>
+
+</body>
+
+</html>

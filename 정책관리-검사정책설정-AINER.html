@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    
+    <title>AIFILTER 관리자페이지</title>
+
+    <meta name="description" content="AIFILTER 관리자 페이지">
+    <meta name="author" content="AIFILTER">
+    <meta name="robots" content="noindex, nofollow">
+
+    <!--material icon-->
+    <link rel="preload" href="./assets/fonts/material-symbols/material-symbols-outlined.woff2" as="font" type="font/woff2">
+    <link rel="preload" href="./assets/fonts/material-symbols/material-symbols-rounded.woff2" as="font" type="font/woff2">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/material-symbols.css" />
+    <link rel="stylesheet" type="text/css" href="assets/css/style-sy.css" />
+    <link rel="stylesheet" type="text/css" href="assets/css/style-jy.css" />
+
+    <!-- 파비콘 -->
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="flex w-full">
+        <div class="flex items-center gap-5 border-r border-gray-200 pl-6 pr-10">
+            <button class="btn btn-ghost icon-only">
+                <span class="material-symbols-rounded">dataset_linked</span>
+            </button>
+            <div class="flex items-center gap-3">
+                <img src="assets/images/AF-logo.svg" width="146px" height="28px" alt="AF logo"/>
+                <span class="text-2xl mt-1">V2.0</span>
+            </div>
+        </div>
+        
+        <ul class="gnb flex-1">
+            <li>
+                <a href="대시보드.html">
+                    <span class="menu-icon icon1"></span>
+                    <span>대시보드</span>
+                </a>
+            </li>
+            <li>
+                <a href="모니터링-작업관리.html">
+                    <span class="menu-icon icon2"></span>
+                    <span>모니터링</span>
+                </a>
+            </li>
+            <li>
+                <a class="active" href="정책관리-처리정책설정-이미지정책.html">
+                    <span class="menu-icon icon3"></span>
+                    <span>정책 관리</span>
+                </a>
+            </li>
+            <li>
+                <a href="환경설정-연동대상관리-APIKEY관리.html">
+                    <span class="menu-icon icon4"></span>
+                    <span>환경 설정</span>
+                </a>
+            </li>
+            <li>
+                <a href="시스템현황-자원관리.html">
+                    <span class="menu-icon icon5"></span>
+                    <span>시스템 관리</span>
+                </a>
+            </li>
+        </ul>
+        
+        <div class="unb border-l border-gray-200 px-4">
+            <button class="btn btn-ghost relative">
+                <span class="text-3xl material-symbols-rounded">notifications</span>
+                <span class="absolute top-1 right-2 rounded-full bg-red-600 text-white font-bold text-xs px-1 py-0.5">99</span>
+            </button>
+            <div class="dropdown">
+                <button class="dropdown-btn btn-ghost">
+                    <span class="text-3xl material-symbols-rounded text-neutral-600">account_circle</span>
+                    <span>슈퍼관리자님</span>
+                    <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                </button>
+                <ul class="dropdown-menu">
+                    <li><a href="#">내 정보</a></li>
+                    <li><a href="#">비밀번호 변경</a></li>
+                    <li><a href="#">로그아웃</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Wrap -->
+    <div class="wrap">
+        <!-- LNB -->
+        <nav class="lnb">
+            <ul class="lnb-menu">
+                <li class="lnb-item expandable" data-toggle="expand">
+                    <a href="#">처리 정책 설정</a>
+                    <ul class="lnb-submenu">
+                        <li class="lnb-subitem"><a href="정책관리-처리정책설정-이미지정책.html">이미지 정책</a></li>
+                        <li class="lnb-subitem"><a href="정책관리-처리정책설정-문서정책.html">문서 정책</a></li>
+                        <li class="lnb-subitem"><a href="정책관리-처리정책설정-텍스트정책.html">텍스트 정책</a></li>
+                    </ul>
+                </li>
+                <li class="lnb-item expandable active expanded" data-toggle="expand">
+                    <a href="#">검사 정책 설정</a>
+                    <ul class="lnb-submenu">
+                        <li class="lnb-subitem"><a href="정책관리-검사정책설정-개인민감정보정책.html">개인/민감 정보 정책</a></li>
+                        <li class="lnb-subitem"><a href="정책관리-검사정책설정-사용자패턴정책.html">사용자 패턴 정책</a></li>
+                        <li class="lnb-subitem active"><a href="정책관리-검사정책설정-AINER.html">AI NER 정책</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+        
+        <!-- Contents Area -->
+        <div class="contents-area">
+            <!-- Page Header -->
+            <div class="contents-title-area">
+                <h3 class="text-2xl font-bold">AI NER 정책</h3>
+                <p class="flex-1">AI NER (객체) 검사 정책을 관리합니다.</p>
+                <nav class="breadcrumbs">
+                    <ol class="breadcrumbs-list">
+                        <li class="breadcrumbs-item">
+                            <a href="#" class="breadcrumbs-link"><span class="material-symbols-rounded text-lg">home</span></a>
+                        </li>
+                        <li class="breadcrumbs-item">
+                            <span class="breadcrumbs-current">정책 관리</span>
+                        </li>
+                        <li class="breadcrumbs-item">
+                            <span class="breadcrumbs-current">검사 정책 설정</span>
+                        </li>
+                        <li class="breadcrumbs-item">
+                            <span class="breadcrumbs-current">AI NER 정책</span>
+                        </li>
+                    </ol>
+                </nav>
+            </div>
+            
+            <!-- Section -->
+            <section class="w-full">
+                <div class="section-top">
+                    <h5 class=" ">AI NER 정책 목록</h5>
+                </div>
+                
+                <div class="section-body gap-2">
+                    <div class="input-wrap flex justify-between">
+                        <div class="form-search w-80">
+                            <input type="text" class="form-input w-full" placeholder="검색어를 입력하세요.">
+                            <button type="button" class="search-btn" aria-label="검색">
+                                <span class="material-symbols-outlined text-lg">search</span>
+                            </button>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button class="btn btn-gray" onclick="openPopover(event, 'policy-delete')" title="삭제"><span class="material-symbols-outlined">delete</span>삭제</button>
+                            <button class="btn btn-orange" onclick="location.href='정책관리-검사정책설정-AINER등록.html'"><span class="material-symbols-outlined">add</span>정책 등록</button>
+                        </div>
+                    </div>
+                    <div class="table-wrap slim-scrollbar">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>
+                                        <label class="custom-checkbox">
+                                            <input type="checkbox">
+                                            <span class="checkbox-mark"></span>
+                                        </label>
+                                    </th>
+                                    <th>정책 명</th>
+                                    <th>적용 연동 대상</th>
+                                    <th>업데이트 일시</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                    </td>
+                                    <td>기본 정책</td>
+                                    <td class="text-ellipsis">-</td>
+                                    <td>2025-07-09 08:22:11</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <label class="custom-checkbox">
+                                            <input type="checkbox">
+                                            <span class="checkbox-mark"></span>
+                                        </label>
+                                    </td>
+                                    <td>A 정책</td>
+                                    <td class="text-ellipsis">-</td>
+                                    <td>2025-07-09 08:22:11</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <label class="custom-checkbox">
+                                            <input type="checkbox">
+                                            <span class="checkbox-mark"></span>
+                                        </label>
+                                    </td>
+                                    <td>B 정책</td>
+                                    <td class="text-ellipsis">-</td>
+                                    <td>2025-07-09 08:22:11</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <label class="custom-checkbox">
+                                            <input type="checkbox">
+                                            <span class="checkbox-mark"></span>
+                                        </label>
+                                    </td>
+                                    <td>C 정책</td>
+                                    <td class="text-ellipsis">PCFILTER, SERVERFILTER</td>
+                                    <td>2025-07-09 08:22:11</td>
+                                </tr>
+                                <tr class="is-selected cursor-pointer">
+                                    <td>
+                                        <label class="custom-checkbox">
+                                            <input type="checkbox">
+                                            <span class="checkbox-mark"></span>
+                                        </label>
+                                    </td>
+                                    <td>D 정책</td>
+                                    <td class="text-ellipsis">PCFILTER, WEBFILTER, WEBFILTER, WEBFILTER, WEBFILTER</td>
+                                    <td>2025-07-09 08:22:11</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <nav class="pagination">
+                        <div class="form-select">
+                            <div class="selected selected-sm" tabindex="0">
+                                <div class="selected-value">15</div>
+                                <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                            </div>
+                            <ul class="options">
+                                <li class="option" data-value="opt1">15</li>
+                                <li class="option" data-value="opt2">50</li>
+                                <li class="option" data-value="opt3">100</li>
+                            </ul>
+                        </div>
+                        <button class="btn btn-sm btn-ghost" aria-label="이전 페이지"><span class="material-symbols-outlined">chevron_left</span>이전</button>
+                            <ul class="page-list">
+                                <li><button class="btn btn-sm btn-ghost is-active">1</button></li>
+                                <li><button class="btn btn-sm btn-ghost">2</button></li>
+                                <li><button class="btn btn-sm btn-ghost">3</button></li>
+                            </ul>
+                        <button class="btn btn-sm btn-ghost" aria-label="다음 페이지">다음 <span class="material-symbols-outlined">chevron_right</span></button>
+                    </nav>
+                </div>
+            </section>
+        </div>
+    </div>
+
+
+    <!--정책 삭제 팝오버-->
+    <div class="popover-overlay" id="policy-delete">
+        <div class="popover-container w-80">
+            <div class="flex items-center text-lg font-bold px-5 pt-5 gap-2">
+                <span class="material-symbols-outlined text-xl">delete</span>
+                <span>AI NER 정책 삭제</span>
+            </div>
+            <div class="popover-content -mt-2">
+                <p class="text-sm">
+                    선택한 정책을 삭제하시겠습니까?<br>
+                    현재 적용 중인 대상이 있을 경우, <b class="text-red-600"><br>해당 대상은 [기본 정책]으로 변경</b>됩니다.
+                </p>
+                
+                <div class="flex justify-end gap-2 mt-6">
+                    <button class="btn-cancel btn btn-sm btn-outline btn-gray" onclick="closePopover('policy-delete')">
+                        <span class="material-symbols-outlined">close</span>
+                        취소
+                    </button>
+                    <button class="btn-confirm btn btn-sm btn-outline btn-orange">
+                        <span class="material-symbols-outlined">check</span>
+                        확인
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/common.js"></script>
+</body>
+
+</html>

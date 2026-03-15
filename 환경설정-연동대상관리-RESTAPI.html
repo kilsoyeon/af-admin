@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    
+    <title>AIFILTER 관리자페이지</title>
+
+    <meta name="description" content="AIFILTER 관리자 페이지">
+    <meta name="author" content="AIFILTER">
+    <meta name="robots" content="noindex, nofollow">
+
+    <!--material icon-->
+    <link rel="preload" href="./assets/fonts/material-symbols/material-symbols-outlined.woff2" as="font" type="font/woff2">
+    <link rel="preload" href="./assets/fonts/material-symbols/material-symbols-rounded.woff2" as="font" type="font/woff2">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/material-symbols.css" />
+    <link rel="stylesheet" type="text/css" href="assets/css/style-sy.css" />
+    <link rel="stylesheet" type="text/css" href="assets/css/style-jy.css" />
+
+
+    <!-- 파비콘 -->
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+</head>
+
+<body>
+    <!--header-->
+    <header class="flex-shrink-0">
+        <div class="flex items-center gap-5 border-r border-gray-200 pl-6 pr-10">
+            <div class="dropdown">
+                <button class="dropdown-btn btn btn-ghost icon-only" title="연동 사이트">
+                    <span class="material-symbols-rounded text-2xl">dataset_linked</span>
+                </button>
+                <ul class="dropdown-menu w-72">
+                    <li><a href="#" class="flex items-center gap-3"><img src="assets/images/AI데이터학습지원툴-아이콘.svg" width="22px"/> <span>AI 데이터 학습 지원 툴</span></a></li>
+                    <li><a href="#" class="flex items-center gap-3"><img src="assets/images/학습모델테스트페이지-아이콘.svg" width="22px"/> <span>학습 모델 테스트 페이지</span></a></li>
+                </ul>
+            </div> 
+            <div class="flex items-center gap-3">
+                <img src="assets/images/AF-logo.svg" width="146px" height="28px" alt="AF logo"/>
+                <span class="text-2xl mt-1">V2.0</span>
+            </div>
+        </div>
+        <ul class="gnb flex-1">
+            <li>
+                <a href="대시보드.html">
+                    <span class="menu-icon icon1"></span>
+                    <span>대시보드</span>
+                </a>
+            </li>
+            <li>
+                <a href="모니터링-작업관리.html" >
+                    <span class="menu-icon icon2"></span>
+                    <span>모니터링</span>
+                </a>
+            </li>
+            <li>
+                <a href="정책관리-처리정책설정-이미지정책.html">
+                    <span class="menu-icon icon3"></span>
+                    <span>정책 관리</span>
+                </a>
+            </li>
+            <li>
+                <a class="active" href="환경설정-연동대상관리-APIKEY관리.html">
+                    <span class="menu-icon icon4"></span>
+                    <span>환경 설정</span>
+                </a>
+            </li>
+            <li>
+                <a href="시스템현황-자원관리.html">
+                    <span class="menu-icon icon5"></span>
+                    <span>시스템 현황</span>
+                </a>
+            </li>
+        </ul>
+        <div class="unb border-l border-gray-200 px-4">
+            <button class="btn btn-ghost relative">
+                <span class="text-3xl material-symbols-rounded">notifications</span>
+                <span class="absolute top-1 right-2 rounded-full bg-red-600 text-white font-bold text-xs px-1 py-0.5">99+</span>
+            </button>
+            <div class="dropdown">
+                <button class="dropdown-btn btn-ghost">
+                    <span class="text-3xl material-symbols-rounded text-neutral-600">account_circle</span>
+                    <span>슈퍼관리자님</span>
+                    <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                </button>
+                <ul class="dropdown-menu">
+                    <li class="btn-open-modal"><a href="#">정보 변경</a></li>
+                    <li><a href="#">메뉴얼 다운로드</a></li>
+                    <li><a href="#">로그아웃</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+    
+    <div class="wrap">
+        <!--lnb-->
+        <nav class="lnb">
+            <ul class="lnb-menu">
+                <li class="lnb-item expandable active expanded" data-toggle="expand">
+                    <a href="#">연동 대상 관리</a>
+                    <ul class="lnb-submenu">
+                        <li class="lnb-subitem"><a href="환경설정-연동대상관리-APIKEY관리.html">API KEY 관리</a></li>
+                        <li class="lnb-subitem"><a href="환경설정-연동대상관리-SSO연동설정.html">SSO 연동 설정</a></li>
+                        <li class="lnb-subitem active"><a href="환경설정-연동대상관리-RESTAPI.html">REST API</a></li>
+                    </ul>
+                </li>
+                <li class="lnb-item">
+                    <a href="환경설정-관리자설정.html">관리자 설정</a>
+                </li>
+                <li class="lnb-item">
+                    <a href="환경설정-SMTP설정.html">SMTP 설정</a>
+                </li>
+                <li class="lnb-item">
+                    <a href="환경설정-보안설정.html">보안 설정</a>
+                </li>
+                <li class="lnb-item">
+                    <a href="#">감사로그</a>
+                </li>
+                <li class="lnb-item">
+                    <a href="환경설정-라이선스정보.html">라이선스 정보</a>
+                </li>
+            </ul>
+        </nav>
+        <!--contents-->
+        <div class="contents-area overflow-y-visible">
+            <div class="contents-title-area">
+                <h3 class="text-2xl font-bold">REST API</h3>
+                <p class="flex-1 text-neutral-600">AIFILTER의 REST API를 가이드합니다.</p>
+                <nav class="breadcrumbs">
+                    <ol class="breadcrumbs-list">
+                        <li class="breadcrumbs-item">
+                            <a href="#" class="breadcrumbs-link"><span class="material-symbols-rounded text-lg">home</span></a>
+                        </li>
+                        <li class="breadcrumbs-item">
+                            <span class="breadcrumbs-current">환경 설정</span>
+                        </li>
+                        <li class="breadcrumbs-item">
+                            <span class="breadcrumbs-current">연동 대상 관리</span>
+                        </li>
+                        <li class="breadcrumbs-item active">
+                            <span class="breadcrumbs-current">REST API</span>
+                        </li>
+                    </ol>
+                </nav>
+            </div>
+            <div class="contents-body-area index-tab">
+                <div class="index-nav">
+                    <h5 class="px-3 py-2 border-b border-neutral-200 text-sm text-neutral-600">INDEX</h5>
+                    <nav>
+                        <ul>
+                            <li>
+                                <a href="#" class="active" data-target="section-start">연동 시작하기</a>
+                            </li>
+                            <li>
+                                <a href="#" data-target="section-text">텍스트 추출</a>
+                            </li>
+                            <li>
+                                <a href="#" data-target="section-privacy">개인/민감정보 검사</a>
+                            </li>
+                            <li>
+                                <a href="#" data-target="section-ner">AI NER 검사</a>
+                            </li>
+                            <li>
+                                <a href="#" data-target="section-anon">비식별 처리</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+                <section class="flex-1 flex flex-col overflow-y-visible">
+                    <div id="section-start" class="section-tab active">
+                        <div class="section-body">
+                            연동 시작하기 내용
+                        </div>
+                    </div>
+                    <div id="section-text" class="section-tab hidden">
+                        <div class="section-body">
+                            텍스트 추출 내용
+                        </div>
+                    </div>
+                    <div id="section-privacy" class="section-tab hidden">
+                        <div class="section-body">
+                            <div class="rounded-md bg-gray-100 p-4 mb-4">
+                                <h4 class="text-lg mb-2 flex items-center gap-2"> <span class="material-symbols-rounded">shield</span> 개인/민감 정보 검사</h4>
+                                <ul>
+                                    <li><b>기능 설명</b>: 텍스트 및 첨부파일을 AIFILTER로 전송하고 개인/민감정보 검사 및 결과 송신합니다.</li>
+                                    <li><b>요청 방향</b>: Client -> AIFILTER SERVER</li>
+                                    <li><b>메소드</b>: POST</li>
+                                    <li><b>API URL</b>: POST / privacyscan</li>
+                                </ul>
+                            </div> 
+                            <div class="mb-4">
+                                <h4 class="text-lg mb-2 flex items-center gap-2"> <span class="material-symbols-rounded">shield</span> Request 정보</h4>
+                                <div class="table-wrap">
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th colspan="2">구분/항목</th>
+                                                <th>요청 내용</th>
+                                                <th>필수 여부</th>
+                                                <th>설명</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <!--API URL-->
+                                            <tr>
+                                                <td rowspan="4">API URL</td>
+                                                <td>Protocol</td>
+                                                <td>AIFILTER 프로토콜</td>
+                                                <td>Y</td>
+                                                <td>AIFILTER 서비스 프로토콜</td>
+                                            </tr>
+                                            <tr>
+                                                <td>afServerAddress</td>
+                                                <td>AIFILTER IP</td>
+                                                <td>Y</td>
+                                                <td>AIFILTER 서비스 IP</td>
+                                            </tr>
+                                            <tr>
+                                                <td>afServerPort</td>
+                                                <td>AIFILTER 포트</td>
+                                                <td>Y</td>
+                                                <td>AIFILTER 서비스 포트</td>
+                                            </tr>
+                                            <tr>
+                                                <td>API KEY</td>
+                                                <td>API 인증 KEY</td>
+                                                <td>Y</td>
+                                                <td>AIFILTER 인증 KEY</td>
+                                            </tr>
+                                            <!--PARAMETER-->
+                                            <tr>
+                                                <td rowspan="5">PARAMETER</td>
+                                                <td>serverIP</td>
+                                                <td>요청 서버 IP</td>
+                                                <td>Y</td>
+                                                <td>AIFILTER에 요청하는 서버 IP</td>
+                                            </tr>
+                                            <tr>
+                                                <td>serverPort</td>
+                                                <td>요청 서버 PORT</td>
+                                                <td>Y</td>
+                                                <td>AIFILTER에 요청하는 서버 PORT</td>
+                                            </tr>
+                                            <tr>
+                                                <td>serverProtocol</td>
+                                                <td>요청 서버 프로토콜</td>
+                                                <td>Y</td>
+                                                <td>AIFILTER가 리턴할 프로토콜</td>
+                                            </tr>
+                                            <tr>
+                                                <td>policyID</td>
+                                                <td>적용 정책 ID</td>
+                                                <td>Y</td>
+                                                <td>텍스트 및 파일에 적용할 정책 ID</td>
+                                            </tr>
+                                            <tr>
+                                                <td>userID</td>
+                                                <td>사용자 IP</td>
+                                                <td>N</td>
+                                                <td>사용자 IP</td>
+                                            </tr>
+                                            <!--BODY-->
+                                            <tr>
+                                                <td rowspan="5">BODY</td>
+                                                <td>afMode</td>
+                                                <td>AIFILTER 응답모드</td>
+                                                <td>Y</td>
+                                                <td>응답모드 JSON 세팅</td>
+                                            </tr>
+                                            <tr>
+                                                <td>dataName</td>
+                                                <td>데이터 명</td>
+                                                <td>N</td>
+                                                <td>수신된 데이터 명</td>
+                                            </tr>
+                                            <tr>
+                                                <td>dataType</td>
+                                                <td>파일 타입</td>
+                                                <td>Y</td>
+                                                <td>수신된 데이터 타입 (이미지, 문서, 텍스트)</td>
+                                            </tr>
+                                            <tr>
+                                                <td>dataSize</td>
+                                                <td>파일 크기</td>
+                                                <td>Y</td>
+                                                <td>수신된 데이터 크기</td>
+                                            </tr>
+                                            <tr>
+                                                <td>contents</td>
+                                                <td>필터링 내용</td>
+                                                <td>N</td>
+                                                <td>필터링 부분</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <h4 class="text-lg mb-2 flex items-center gap-2"> <span class="material-symbols-rounded">shield</span> Response 정보</h4>
+                                <div class="table-wrap">
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th>구분/항목</th>
+                                                <th>응답 내용</th>
+                                                <th>필수 여부</th>
+                                                <th>설명</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <!--상태메세지-->
+                                            <tr>
+                                                <td>상태메시지</td>
+                                                <td>Protocol</td>
+                                                <td>Y</td>
+                                                <td>검출 상태 값</td>
+                                            </tr>
+                                            <!--결과목록-->
+                                            <tr>
+                                                <td rowspan="11">결과 목록</td>
+                                                <td>{&quot;detectedFiles&quot;:[{</td>
+                                                <td>Y</td>
+                                                <td>파일 검출 정보</td>
+                                            </tr>
+                                            <tr>
+                                                <td>&quot;data&quot;:[{</td>
+                                                <td>Y</td>
+                                                <td>검출 데이터 정보</td>
+                                            </tr>
+                                            <tr>
+                                                <td>&quot;pattern&quot; :</td>
+                                                <td>Y</td>
+                                                <td>검출 패턴 명</td>
+                                            </tr>
+                                            <tr>
+                                                <td>&quot;count&quot; : </td>
+                                                <td>Y</td>
+                                                <td>검출 건수</td>
+                                            </tr>
+                                            <tr>
+                                                <td>&quot;content&quot;:}]</td>
+                                                <td>Y</td>
+                                                <td>검출 키워드</td>
+                                            </tr>
+                                            <tr>
+                                                <td>&quot;name&quot; :}]</td>
+                                                <td>Y</td>
+                                                <td>검출 데이터 명</td>
+                                            </tr>
+                                            <tr>
+                                                <td>{&quot;detectedContents&quot;:[{</td>
+                                                <td>Y</td>
+                                                <td>검출 정보</td>
+                                            </tr>
+                                            <tr>
+                                                <td>&quot;data&quot;:[{</td>
+                                                <td>N</td>
+                                                <td>검출 데이터 정보</td>
+                                            </tr>
+                                            <tr>
+                                                <td>&quot;pattern&quot; :</td>
+                                                <td>Y</td>
+                                                <td>검출 패턴 명</td>
+                                            </tr>
+                                            <tr>
+                                                <td>&quot;count&quot; : </td>
+                                                <td>N</td>
+                                                <td>검출 건 수</td>
+                                            </tr>
+                                            <tr>
+                                                <td>&quot;content&quot;:}]</td>
+                                                <td>Y</td>
+                                                <td>검출 키워드</td>
+                                            </tr>
+  
+                                            <!--샘플 응답-->
+                                            <tr>
+                                                <td>샘플 응답</td>
+                                                <td colspan="3">
+                                                    <pre class="text-left">
+                                                        <code>
+                    {
+                        &quot;detectedFiles&quot;: [
+                            {
+                            &quot;data&quot;: [
+                                {
+                                &quot;pattern&quot;: &quot;운전면허번호&quot;,
+                                &quot;count&quot;: 2,
+                                &quot;content&quot;: [
+                                    &quot;충남 95-******-**&quot;,
+                                    &quot;12-95-******-**&quot;
+                                ]
+                                },
+                                {
+                                &quot;pattern&quot;: &quot;여권번호&quot;,
+                                &quot;count&quot;: 3,
+                                &quot;content&quot;: [
+                                    &quot;JR123****&quot;,
+                                    &quot;M1234****&quot;,
+                                    &quot;M123A****&quot;
+                                ]
+                                },
+                                {
+                                &quot;pattern&quot;: &quot;주민등록번호&quot;,
+                                &quot;count&quot;: 1,
+                                &quot;content&quot;: [
+                                    &quot;101111-1******&quot;
+                                ]
+                                },
+                                {
+                                &quot;pattern&quot;: &quot;외국인등록번호&quot;,
+                                &quot;count&quot;: 1,
+                                &quot;content&quot;: [
+                                    &quot;101111-5******&quot;
+                                ]
+                                },
+                                {
+                                &quot;pattern&quot;: &quot;신주민등록번호&quot;,
+                                &quot;count&quot;: 1,
+                                &quot;content&quot;: [
+                                    &quot;111111-1******&quot;
+                                ]
+                                }
+                            ],
+                            &quot;name&quot;: &quot;test.zip ([개인/민감정보 차단 V2]_차단2.hwp)&quot;
+                            }
+                        ],
+                        &quot;detectedContents&quot;: [
+                            {
+                            &quot;data&quot;: [
+                                {
+                                &quot;pattern&quot;: &quot;주민등록번호&quot;,
+                                &quot;count&quot;: 1,
+                                &quot;content&quot;: [
+                                    &quot;101111-1******&quot;
+                                ]
+                                }
+                            ]
+                            }
+                        ]
+                        }
+                                                        </code>
+                                                    </pre>
+                                                </td>
+                                            </tr>                                         
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="section-ner" class="section-tab hidden">
+                        <div class="section-body">
+                             AI NER 검사 내용
+                        </div>
+                    </div>
+                    <div id="section-anon" class="section-tab hidden">
+                        <div class="section-body">
+                            비식별 처리 내용
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div> 
+
+    <script>
+
+        ////////// 브라우저 스크롤발생시 lnb 고정되기 
+        const lnb = document.querySelector('.lnb');
+        const TRIGGER = 64; // 스크롤 기준 px 값
+
+        window.addEventListener('scroll', () => {
+        const scrollY = window.scrollY || window.pageYOffset;
+
+            if (scrollY > TRIGGER) {
+                lnb.classList.add('scrolling');
+            } else {
+                lnb.classList.remove('scrolling');
+            }
+        });
+
+
+        ////////// index nav > contents
+
+        const links = document.querySelectorAll('.index-nav a');
+        const sections = document.querySelectorAll('.section-tab');
+
+        links.forEach(link => {
+        link.addEventListener('click', e => {
+            e.preventDefault();
+            const targetId = link.getAttribute('data-target');
+
+            // 모든 링크 / 섹션 상태 초기화
+            links.forEach(l => l.classList.remove('active'));
+            sections.forEach(sec => sec.classList.add('hidden'));
+            sections.forEach(sec => sec.classList.remove('active'));
+
+            // 클릭한 링크 / 대상 섹션 활성화
+            link.classList.add('active');
+            document.getElementById(targetId).classList.remove('hidden');
+            document.getElementById(targetId).classList.add('active');
+        });
+        });
+
+
+    </script>
+<script src="assets/js/common.js"></script>
+
+</body>
+
+
+</html>

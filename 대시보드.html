@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    
+    <title>AIFILTER 관리자페이지</title>
+
+    <meta name="description" content="AIFILTER 관리자 페이지">
+    <meta name="author" content="AIFILTER">
+    <meta name="robots" content="noindex, nofollow">
+
+    <!--material icon-->
+    <link rel="preload" href="./assets/fonts/material-symbols/material-symbols-outlined.woff2" as="font" type="font/woff2">
+    <link rel="preload" href="./assets/fonts/material-symbols/material-symbols-rounded.woff2" as="font" type="font/woff2">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/material-symbols.css" />
+    <link rel="stylesheet" type="text/css" href="assets/css/style-sy.css" />
+    <link rel="stylesheet" type="text/css" href="assets/css/style-jy.css" />
+
+
+    <!-- 파비콘 -->
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+</head>
+
+<body>
+    <!--header-->
+    <header class="flex-shrink-0">
+        <div class="flex items-center gap-5 border-r border-gray-200 pl-6 pr-10">
+            <div class="dropdown">
+                <button class="dropdown-btn btn btn-ghost icon-only" title="연동 사이트">
+                    <span class="material-symbols-rounded text-2xl">dataset_linked</span>
+                </button>
+                <ul class="dropdown-menu w-72">
+                    <li><a href="#" class="flex items-center gap-3"><img src="assets/images/AI데이터학습지원툴-아이콘.svg" width="22px"/> <span>AI 데이터 학습 지원 툴</span></a></li>
+                    <li><a href="#" class="flex items-center gap-3"><img src="assets/images/학습모델테스트페이지-아이콘.svg" width="22px"/> <span>학습 모델 테스트 페이지</span></a></li>
+                </ul>
+            </div> 
+            <div class="flex items-center gap-3">
+                <img src="assets/images/AF-logo.svg" width="146px" height="28px" alt="AF logo"/>
+                <span class="text-2xl mt-1">V2.0</span>
+            </div>
+        </div>
+        <ul class="gnb flex-1">
+            <li>
+                <a class="active" href="대시보드.html">
+                    <span class="menu-icon icon1"></span>
+                    <span>대시보드</span>
+                </a>
+            </li>
+            <li>
+                <a href="모니터링-작업관리.html" >
+                    <span class="menu-icon icon2"></span>
+                    <span>모니터링</span>
+                </a>
+            </li>
+            <li>
+                <a href="정책관리-처리정책설정-이미지정책.html">
+                    <span class="menu-icon icon3"></span>
+                    <span>정책 관리</span>
+                </a>
+            </li>
+            <li>
+                <a href="환경설정-연동대상관리-APIKEY관리.html">
+                    <span class="menu-icon icon4"></span>
+                    <span>환경 설정</span>
+                </a>
+            </li>
+            <li>
+                <a href="시스템현황-자원관리.html" >
+                    <span class="menu-icon icon5"></span>
+                    <span>시스템 현황</span>
+                </a>
+            </li>
+        </ul>
+        <div class="unb border-l border-gray-200 px-4">
+            <button class="btn btn-ghost relative">
+                <span class="text-3xl material-symbols-rounded">notifications</span>
+                <span class="absolute top-1 right-2 rounded-full bg-red-600 text-white font-bold text-xs px-1 py-0.5">99+</span>
+            </button>
+            <div class="dropdown">
+                <button class="dropdown-btn btn-ghost">
+                    <span class="text-3xl material-symbols-rounded text-neutral-600">account_circle</span>
+                    <span>슈퍼관리자님</span>
+                    <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                </button>
+                <ul class="dropdown-menu">
+                    <li class="btn-open-modal"><a href="#">정보 변경</a></li>
+                    <li><a href="#">메뉴얼 다운로드</a></li>
+                    <li><a href="#">로그아웃</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+    
+    <div class="wrap">
+        <!--contents-->
+        <div class="contents-area overflow-y-visible">
+            <div class="contents-title-area">
+                <h3 class="text-2xl font-bold">대시보드</h3>
+                <p class="flex-1 text-neutral-600">각 엔진 별 상태, 처리 현황 및 성능 등을 조회합니다.</p>
+                <nav class="breadcrumbs">
+                    <ol class="breadcrumbs-list">
+                        <li class="breadcrumbs-item">
+                            <a href="#" class="breadcrumbs-link"><span class="material-symbol s-rounded text-lg">home</span></a>
+                        </li>
+                        <li class="breadcrumbs-item active">
+                            <span class="breadcrumbs-current">대시보드</span>
+                        </li>
+                    </ol>
+                </nav>
+            </div>
+            <div class="contents-body-area vertical-layout">
+                <section class="w-full">
+                    <div class="section-top">
+                        <h4>엔진 상태</h4>
+                        <p class="text-sm text-neutral-500">각 엔진을 클릭 시, 엔진을 재시작합니다.</p>
+                    </div>
+                    <div class="section-body">
+                        <div class="flex gap-4">
+                            <a class="engien flex-auto" onclick="openPopover(event, 'engine-restart')">
+                                <img src="assets/images/engien-personal.svg" width="56px" height="56px" alt="개인/민감정보 검사 엔진"/>
+                                <h3 class="text-lg text-neutral-600">개인/민감정보 검사 엔진</h3>
+                                <p>마지막 진단 일시: 2025-00-00 00:00:00</p>
+                                <span class="badge badge-green flex items-center gap-1"><span class="material-symbols-outlined">check</span>정상</span>
+                            </a>
+                            <a class="engien flex-auto error" onclick="openPopover(event, 'engine-restart')">
+                                <img src="assets/images/engien-image.svg" width="56px" height="56px" alt="이미지 검사 엔진"/>
+                                <h3 class="text-lg text-neutral-600">이미지 검사 엔진</h3>
+                                <p>마지막 진단 일시: 2025-00-00 00:00:00</p>
+                                <span class="badge badge-gray flex items-center gap-1"><span class="material-symbols-outlined">dangerous</span>오류</span>
+                            </a>
+                            <a class="engien flex-auto restart" onclick="openPopover(event, 'engine-restart')">
+                                <img src="assets/images/engien-ner.svg" width="56px" height="56px" alt="AI NER 검사 엔진"/>
+                                <h3 class="text-lg text-neutral-600">AI NER 검사 엔진</h3>
+                                <p>마지막 진단 일시: 2025-00-00 00:00:00</p>
+                                <span class="badge badge-orange flex items-center gap-1"><span class="spin material-symbols-outlined">cached</span>재시작</span>
+                            </a>
+                            <a class="engien flex-auto" onclick="openPopover(event, 'engine-restart')">
+                                <img src="assets/images/engien-file.svg" width="56px" height="56px" alt="문서 검사 엔진"/>
+                                <h3 class="text-lg text-neutral-600">문서 검사 엔진</h3>
+                                <p>마지막 진단 일시: 2025-00-00 00:00:00</p>
+                                <span class="badge badge-green flex items-center gap-1"><span class="material-symbols-outlined">check</span>정상</span>
+                            </a>
+                        </div>
+                    </div>
+                </section>
+                <div class="flex gap-4 w-full items-stretch chart-1-2-row">
+                    <section class="w-1-2 flex">
+                        <div class="section-top">
+                            <h4>처리 현황</h4>
+                            <p class="text-sm text-neutral-500">각 기능 별 데이터 처리 현황을 확인합니다.</p>
+                            <div class="form-select form-select-sm ml-auto" data-placeholder="기간 설정" data-value="" data-select-id="fs-u1zh7flnnbj">
+                                <div class="selected selected-sm" tabindex="0">
+                                    <div class="selected-value">최근 7일 동안</div>
+                                    <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                                </div>
+                                <ul class="options">
+                                    <li class="option" data-value="opt1">최근 7일 동안</li>
+                                    <li class="option" data-value="opt2">최근 한 달 동안</li>
+                                    <li class="option" data-value="opt3">최근 1년 동안</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="section-body">
+                            <div class="flex items-center">
+                                <div class="flex-1" id="chart-1"></div>
+                                <div class="chart-counts flex-shrink-0">
+                                    <span>325건</span>
+                                    <span>103건</span>
+                                    <span>100건</span>
+                                    <span>263건</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <section class="w-1-2 flex">
+                        <div class="section-top">
+                            <h4>처리 성능</h4>
+                            <p class="text-sm text-neutral-500">각 기능 별 처리 성능을 확인합니다.</p>
+                            <button id="toggleViewBtn" class="btn btn-outline btn-gray btn-sm ml-auto"><span class="material-symbols-outlined">table</span>테이블 보기</button>
+                            <div class="form-select form-select-sm" data-placeholder="기간 설정" data-value="" data-select-id="fs-u1zh7flnnbj">
+                                <div class="selected selected-sm" tabindex="0">
+                                    <div class="selected-value">최근 7일 동안</div>
+                                    <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                                </div>
+                                <ul class="options">
+                                    <li class="option" data-value="opt1">최근 7일 동안</li>
+                                    <li class="option" data-value="opt2">최근 한 달 동안</li>
+                                    <li class="option" data-value="opt3">최근 1년 동안</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="section-body">
+                            <div id="chart-2"></div>
+                             <div id="Processing-table" style="display:none;">
+                                <div class="table-wrap slim-scrollbar">
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th>기능</th>
+                                                <th>최저 처리 시간 (ms)</th>
+                                                <th>평균 처리 시간 (ms)</th>
+                                                <th>최고 처리 시간 (ms)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>텍스트 추출</td>
+                                                <td>13</td>
+                                                <td>30</td>
+                                                <td>47</td>
+                                            </tr>
+                                            <tr>
+                                                <td>개인/민감정보 추출</td>
+                                                <td>5</td>
+                                                <td>27</td>
+                                                <td>47</td>
+                                            </tr>
+                                            <tr>
+                                                <td>AI NER 객체 검출</td>
+                                                <td>8</td>
+                                                <td>25</td>
+                                                <td>32</td>
+                                            </tr>
+                                            <tr>
+                                                <td>비식별 처리</td>
+                                                <td>20</td>
+                                                <td>35</td>
+                                                <td>45</td>
+                                            </tr>
+                                        </tbody>    
+                                    </table>    
+                                </div>
+
+                             </div>
+                            
+                        </div>
+                    </section>
+                </div>
+                <section class="w-full">
+                    <div class="section-top">
+                        <h4>시스템 현황</h4>
+                        <p class="text-sm text-neutral-500">시스템 현황을 확인합니다.</p>
+                    </div>
+                    <div class="section-body">
+                        <div class="gauge-wrap">
+                            <div id="gauge-1"></div>
+                            <div id="gauge-2"></div>
+                            <div id="gauge-3"></div>
+                        </div>
+                    </div>
+                </section>
+                
+            </div>
+        </div>
+    </div> 
+
+    <div class="popover-overlay" id="engine-restart">
+        <div class="popover-container w-80">
+            <div class="flex items-center text-lg font-bold px-5 pt-5 gap-2">
+                <span class="material-symbols-outlined text-xl">cached</span>
+                <span>엔진 재시작</span>
+            </div>
+            <div class="popover-content -mt-2">
+                <p class="text-sm">엔진을 재시작하시겠습니까?</p>
+                <div class="flex justify-end gap-2 mt-6">
+                    <button class="btn-cancel btn btn-sm btn-outline btn-gray" onclick="closePopover('engine-restart')">
+                        <span class="material-symbols-outlined">close</span>
+                        취소
+                    </button>
+                    <button class="btn-confirm btn btn-sm btn-outline btn-orange">
+                        <span class="material-symbols-outlined">check</span>
+                        확인
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        //////////////그래프 보기, 테이블 보기 토글
+        const toggleBtn = document.getElementById("toggleViewBtn");
+        const chart = document.getElementById("chart-2");
+        const table = document.getElementById("Processing-table");
+
+        toggleBtn.addEventListener("click", () => {
+            const showingChart = chart.style.display !== "none";
+
+            if (showingChart) {
+                // 그래프 → 테이블
+                chart.style.display = "none";
+                table.style.display = "block";
+                toggleBtn.innerHTML = `
+                    <span class="material-symbols-outlined">finance</span>
+                    그래프 보기
+                `;
+            } else {
+                // 테이블 → 그래프
+                chart.style.display = "block";
+                table.style.display = "none";
+                toggleBtn.innerHTML = `
+                    <span class="material-symbols-outlined">table</span>
+                    테이블 보기
+                `;
+            }
+        });
+
+        ////////// Apexcharts 
+        document.addEventListener("DOMContentLoaded", function () {
+            ////////// 100% 스택 바 차트
+            // 1. 실제 데이터
+                const rawData = [
+                { product: "텍스트 추출", success: 260, fail: 65 },
+                { product: "민감정보 추출", success: 93, fail: 10 },
+                { product: "AI NER 검출", success: 60, fail: 40 },
+                { product: "비식별 처리", success: 184, fail: 79 }
+                ];
+
+                // 2. % 자동 계산
+                const successPercent = rawData.map(v => Math.round((v.success / (v.success + v.fail)) * 100));
+                const failPercent = successPercent.map(v => 100 - v);
+                const categories = rawData.map(v => v.product);
+
+                var options = {
+                series: [
+                    {
+                    name: '성공',
+                    data: successPercent,
+                    color: '#FFE3DF'   // 성공 색상
+                    },
+                    {
+                    name: '실패',
+                    data: failPercent,
+                    color: '#E5E5E5'   // 실패 색상
+                    }
+                ],
+
+                chart: {
+                    type: 'bar',
+                    height: 300,
+                    stacked: true,
+                    stackType: '100%',
+                    toolbar: {
+                        show: false
+                    }
+                },
+
+                theme: {
+                    fontFamily: "Pretendard, sans-serif"
+                },
+
+                plotOptions: {
+                    bar: {
+                    horizontal: true,
+                    }
+                },
+
+                stroke: {
+                    width: 1,
+                    colors: ['#FF8473', '#A1A1A1']  // 성공 / 실패 테두리 색
+                },
+
+                states: {
+                    hover: {
+                        filter: {
+                        type: 'darken',    // ⭐ hover 시 바를 어둡게
+                        value: 0.1        // 어두워지는 강도(0~1)
+                        },
+                        stroke: {
+                        width: 2           // hover 시 보더만 강조 (원하면 유지)
+                        }
+                    }
+                },
+
+                xaxis: {
+                    categories: categories
+                },
+
+                dataLabels: {
+                    enabled: true,
+                    style: {
+                        colors: ['#525252'],
+                    }
+                },
+
+                legend: {
+                    position: 'top'
+                },
+
+                tooltip: {
+                    shared: false,
+                    intersect: true,
+                    custom: function({ seriesIndex, dataPointIndex }) {
+                        const row = rawData[dataPointIndex];
+
+                        // 스타일 통일
+                        const boxStyle = `
+                        padding: 10px 14px;
+                        background: #ffffff;
+                        border: 1px solid #E5E5E5;
+                        border-radius: 4px;
+                        box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+                        font-family: Pretendard;
+                        `;
+
+                        const titleStyle = `
+                        font-weight:600;
+                        margin-bottom:6px;
+                        font-size:13px;
+                        color:#111;
+                        `;
+
+                        const textStyle = `
+                        font-size:12px;
+                        color:#444;
+                        line-height:1.4;
+                        `;
+
+                        // 성공/실패 구분
+                        if (seriesIndex === 0) {
+                        // 성공
+                        return `
+                            <div style="${boxStyle}">
+                            <div style="${titleStyle}">${row.product}</div>
+                            <div style="${textStyle}">성공: <strong>${row.success}건</strong></div>
+                            </div>
+                        `;
+                        } else {
+                        // 실패
+                        return `
+                            <div style="${boxStyle}">
+                            <div style="${titleStyle}">${row.product}</div>
+                            <div style="${textStyle}">실패: <strong>${row.fail}건</strong></div>
+                            </div>
+                        `;
+                        }
+                    }
+                    }
+
+                };
+
+                var chart = new ApexCharts(document.querySelector("#chart-1"), options);
+                chart.render();      
+
+
+
+            ////////// 덤벨 차트
+
+            // 1) 데이터 세트
+                const data = [
+                { label: "텍스트 추출", min: 13, avg: 30, max: 47 },
+                { label: "개인/민감정보 추출", min: 5, avg: 27, max: 47 },
+                { label: "AI NER 객체 검출", min: 8, avg: 25, max: 32 },
+                { label: "비식별 처리", min: 20, avg: 35, max: 45 }
+                ];
+
+                // 2) Dumbbell(rangeBar)용 데이터 구성
+                const dumbbellSeries = data.map(item => ({
+                x: item.label,
+                y: [item.min, item.max]
+                }));
+
+                // 3) 평균값(scatter) 데이터 구성
+                const avgSeries = data.map(item => ({
+                x: item.label,
+                y: item.avg
+                }));
+
+                var options = {
+                series: [
+                    {
+                    name: "최저–최고",
+                    type: "rangeBar",
+                    data: dumbbellSeries,
+                    color: '#FFC7BF',
+                    },
+                    {
+                    name: "평균 처리 시간",
+                    type: "scatter",
+                    data: avgSeries
+                    }
+                ],
+
+                chart: {
+                    height: 300,
+                    type: 'rangeBar',
+                    zoom: { enabled: false },
+                    fontFamily: "Pretendard",
+                    toolbar: {
+                        show: false
+                    }
+                },
+
+                plotOptions: {
+                    bar: {
+                    isDumbbell: true,           // 📌 dumbbell 활성화
+                    columnWidth: 5,
+                    dumbbellColors: [
+                        ["#FFC7BF", "#E03B25"]    // 📌 최저 → 최고 그라데이션
+                    ]
+                    }
+                },
+
+                states: {
+                        hover: {
+                            filter: {
+                            type: 'darken',    // ⭐ hover 시 바를 어둡게
+                            value: 0.1        // 어두워지는 강도(0~1)
+                            }
+                        }
+                    },
+
+
+                markers: {
+                    size: 8,
+                    colors: ["#262626"],          // 📌 평균 포인트 색상
+                    strokeColors: "#ffffff",
+                    strokeWidth: 2
+                },
+
+                
+
+                legend: {
+                    show: true,
+                    showForSingleSeries: true,
+                    position: 'top',
+                    horizontalAlign: 'center',
+                    customLegendItems: ["최저 처리 시간", "평균 처리 시간", "최고 처리 시간"],
+                    markers: {
+                    fillColors: ["#FFC7BF", "#262626", "#E03B25"]
+                    }
+                },
+
+                tooltip: {
+                shared: false,
+                intersect: false,
+                custom: function({ seriesIndex, dataPointIndex }) {
+                    const row = data[dataPointIndex];
+
+                    return `
+                    <div style="
+                        padding: 10px 14px;
+                        background: #ffffff;
+                        border: 1px solid #E5E5E5;
+                        border-radius: 4px;
+                        box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+                        font-family: Pretendard;
+                    ">
+                        
+                        <div style="
+                        font-weight:600;
+                        margin-bottom:6px;
+                        font-size:13px;
+                        color:#111;
+                        ">
+                        ${row.label}
+                        </div>
+
+                        ${
+                        seriesIndex === 0
+                            ? `
+                                <div style="font-size:12px; color:#444;">최저 처리 시간: <strong>${row.min}ms</strong></div>
+                                <div style="font-size:12px; color:#444;">최고 처리 시간: <strong>${row.max}ms</strong></div>
+                            `
+                            : `
+                                <div style="font-size:12px; color:#444;">평균 처리 시간: <strong>${row.avg}ms</strong></div>
+                            `
+                        }
+
+                    </div>
+                    `;
+                }
+                },
+
+                theme: {
+                    fontFamily: "Pretendard, sans-serif"
+                },
+
+                fill: {
+                        type: 'gradient',
+                        gradient: {
+                        type: 'vertical',
+                        gradientToColors: ['#E03B25'],
+                        inverseColors: true,
+                        stops: [0, 100]
+                        }
+                    },
+
+                grid: {
+                    xaxis: { lines: { show: true } },
+                    yaxis: { lines: { show: false } }
+                },
+
+                xaxis: {
+                    tickPlacement: 'on',
+                    labels: {
+                    rotate: 0,
+                    style: {
+                        fontSize: "12px",
+                        fontFamily: "Pretendard"
+                    }
+                    }
+                }
+                };
+
+                var chart = new ApexCharts(document.querySelector("#chart-2"), options);
+                chart.render();
+
+
+
+
+                ///////// 게이지 차트
+
+                var baseOptions = {
+                    series: [67],
+                    chart: {
+                    height: 200,
+                    type: 'radialBar',
+                    offsetY: 0
+                    },
+                    plotOptions: {
+                        radialBar: {
+                            startAngle: -135,
+                            endAngle: 135,
+                            dataLabels: {
+                            name: {
+                                fontSize: '16px',
+                                color: '#525252',
+                                offsetY: 100
+                            },
+                            value: {
+                                offsetY: 55,
+                                fontSize: '24px',
+                                fontWeight: 'bold',
+                                color: undefined,
+                                formatter: function (val) {
+                                return val + "%";
+                                }
+                            }
+                            }
+                        }
+                    },
+                    fill: {
+                        type: 'gradient',
+                         gradient: {
+                            shade: 'light',
+                            type: 'horizontal',
+                            gradientToColors: ['#F95D48'],  // 끝 색
+                            colorStops: [
+                                {
+                                    offset: 0,
+                                    color: '#FFC7BF',  // 시작 색
+                                    opacity: 1
+                                },
+                                {
+                                    offset: 100,
+                                    color: '#F95D48',  // 끝 색
+                                    opacity: 1
+                                }
+                            ]
+                        }
+                    },
+                     theme: {
+                        fontFamily: "Pretendard, sans-serif"
+                    },
+                    stroke: {
+                    dashArray: 4
+                    },
+                    labels: ['CPU 사용률']
+                };
+
+                // 게이지별 설정 (값 / 라벨만 다르게)
+                var gauges = [
+                    { el: '#gauge-1', value: 67, label: 'CPU 사용률', color: '#262626'},
+                    { el: '#gauge-2', value: 82, label: 'MEM 사용률', color: '#262626'},
+                    { el: '#gauge-3', value: 45, label: 'DISK 사용률', color: '#262626'}
+                ];
+
+                gauges.forEach(function (cfg) {
+                    // baseOptions를 복사해서 각 차트마다 독립 옵션 사용
+                    var options = JSON.parse(JSON.stringify(baseOptions));
+                    options.series = [cfg.value];
+                    options.labels = [cfg.label];
+
+                    var chart = new ApexCharts(document.querySelector(cfg.el), options);
+                    chart.render();
+                });
+      
+
+        });
+
+
+        ////////// 도넛 프로그래스바
+
+         class DonutProgress {
+            constructor(containerId) {
+                this.container = document.querySelector(`[data-progress-id="${containerId}"]`);
+                if (!this.container) {
+                    console.error(`Container with id "${containerId}" not found`);
+                    return;
+                }
+                
+                this.progressBar = this.container.querySelector('.progress-ringbar');
+                const sectionBody = this.container.closest('.section-body');
+                this.progressText = sectionBody ? sectionBody.querySelector('.progress-text') : null;
+                this.radius = this.progressBar.r.baseVal.value;
+                this.circumference = 2 * Math.PI * this.radius;
+                
+                // 초기 설정
+                this.progressBar.style.strokeDasharray = `${this.circumference} ${this.circumference}`;
+                this.progressBar.style.strokeDashoffset = this.circumference;
+            }
+
+            updateProgress(percent) {
+                const validPercent = Math.min(Math.max(percent, 0), 100);
+                const offset = this.circumference - (validPercent / 100) * this.circumference;
+                
+                this.progressBar.style.strokeDashoffset = offset;
+                this.progressText.textContent = `${Math.round(validPercent)}%`;
+            }
+
+            getProgress() {
+                return parseInt(this.progressText.textContent);
+            }
+        }
+
+        // 프로그래스바 인스턴스 생성 및 전역 객체에 저장
+        window.progressBars = {
+            progress1: new DonutProgress('progress1'),
+            progress2: new DonutProgress('progress2')
+        };
+
+        // 사용 예시:
+        window.progressBars.progress1.updateProgress(50);
+        window.progressBars.progress2.updateProgress(75);
+
+        // 또는 헬퍼 함수로 사용
+        window.updateProgress = function(id, percent) {
+            if (window.progressBars[id]) {
+                window.progressBars[id].updateProgress(percent);
+            }
+        };
+
+        // 헬퍼 함수 사용 예시:
+        // window.updateProgress('progress1', 60);
+
+
+
+        ////////// 브라우저 스크롤발생시 lnb 고정되기 
+
+        const lnb = document.querySelector('.lnb');
+        const TRIGGER = 64; // 스크롤 기준 px 값
+
+        window.addEventListener('scroll', () => {
+        const scrollY = window.scrollY || window.pageYOffset;
+
+            if (scrollY > TRIGGER) {
+                lnb.classList.add('scrolling');
+            } else {
+                lnb.classList.remove('scrolling');
+            }
+        });
+
+
+        ////////// index nav > contents
+
+        const links = document.querySelectorAll('.index-nav a');
+        const sections = document.querySelectorAll('.section-tab');
+
+        links.forEach(link => {
+        link.addEventListener('click', e => {
+            e.preventDefault();
+            const targetId = link.getAttribute('data-target');
+
+            // 모든 링크 / 섹션 상태 초기화
+            links.forEach(l => l.classList.remove('active'));
+            sections.forEach(sec => sec.classList.add('hidden'));
+            sections.forEach(sec => sec.classList.remove('active'));
+
+            // 클릭한 링크 / 대상 섹션 활성화
+            link.classList.add('active');
+            document.getElementById(targetId).classList.remove('hidden');
+            document.getElementById(targetId).classList.add('active');
+        });
+        });
+
+
+    </script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/apexcharts.min.js"></script> <!-- apexcharts -->
+
+</body>
+
+
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    
+    <title>AIFILTER 로그인</title>
+
+    <meta name="description" content="AIFILTER 로그인">
+    <meta name="author" content="AIFILTER">
+    <meta name="robots" content="noindex, nofollow">
+
+    <!--material icon-->
+    <link rel="preload" href="./assets/fonts/material-symbols/material-symbols-outlined.woff2" as="font" type="font/woff2">
+    <link rel="preload" href="./assets/fonts/material-symbols/material-symbols-rounded.woff2" as="font" type="font/woff2">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/material-symbols.css" />
+    <link rel="stylesheet" type="text/css" href="assets/css/style-sy.css" />
+    <link rel="stylesheet" type="text/css" href="assets/css/style-jy.css" />
+    
+    <!-- 파비콘 -->
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+</head>
+
+<body>
+    <div class="login-gradient-bg w-screen h-screen m-0 flex justify-center items-center">
+        <!--기본-->
+        <div class="login-container">
+            <div class="flex flex-col items-center">
+                <div><img src="assets/images/AF-symbol.svg" alt="AFsymbol"></div>
+                <div class="mt-4 flex items-center">
+                    <img src="assets/images/AF-typo.svg"alt="AFtypo">
+                    <span class="pl-1" style="font-size: 28px; line-height: 25px; color:#1A1A1A;">V2.0</span>
+                </div>
+            </div>
+            <form class="mt-12 mb-6 flex flex-col gap-4">
+                <input class="form-input form-input-lg" type="text" id="id" placeholder="아이디를 입력하세요.">
+                <input class="form-input form-input-lg" type="password" id="password" placeholder="비밀번호를 입력하세요."> 
+            </form>
+            <label class="login-checkbox">
+                <input class="login-marker" type="checkbox">
+                <span class="text-base text-neutral-600" style="padding-top: 1px;">아이디 저장</span>
+            </label>
+            <button class="login-btn mt-10 mb-6" onclick="location.href='대시보드.html'">로그인</button>
+            <p class="text-sm text-neutral-400 opacity-80 m-0">이 페이지는 인가된 관리자만 접속할 수 있으며 Chrome 및<br>
+            Edge 브라우저에 최적화되어 있습니다.</p>
+        </div>
+
+        <!--에러 메세지 나올때-->
+        <!-- <div class="login-container">
+            <div class="flex flex-col items-center">
+                <div><img src="assets/images/AF-symbol.svg" alt="AFsymbol"></div>
+                <div class="mt-4 flex items-center">
+                    <img src="assets/images/AF-typo.svg"alt="AFtypo">
+                    <span class="pl-1" style="font-size: 28px; line-height: 25px; color:#1A1A1A;">V2.0</span>
+                </div>
+            </div>
+            <form class="mt-12 mb-6 flex flex-col">
+                <input class="form-input form-input-lg error mb-4" type="text" id="id" placeholder="아이디를 입력하세요.">
+                <input class="form-input form-input-lg error" type="password" id="password" placeholder="비밀번호를 입력하세요."> 
+            </form>
+            <label class="login-checkbox">
+                <input class="login-marker" type="checkbox">
+                <span class="text-base text-neutral-600" style="padding-top: 1px;">아이디 저장</span>
+            </label>
+            <div class="text-red-100 text-center bg-red-500 bordered rounded-md flex items-center gap-2 justify-center p-2 mt-4"><span class="material-symbols-outlined">error</span> 아이디 또는 비밀번호가 올바르지 않습니다.</div>
+            <button class="login-btn mt-10 mb-6">로그인</button>
+            <p class="text-sm text-neutral-400 opacity-80 m-0">이 페이지는 인가된 관리자만 접속할 수 있으며 Chrome 및<br>
+            Edge 브라우저에 최적화되어 있습니다.</p>
+        </div> -->
+
+        <!--비밀번호 강제 변경 안내-->
+        <!-- <div class="login-container">
+            <div class="flex flex-col items-center">
+                <div><img src="assets/images/AF-symbol.svg" alt="AFsymbol"></div>
+                <div class="mt-4 flex items-center">
+                    <img src="assets/images/AF-typo.svg"alt="AFtypo">
+                    <span class="pl-1" style="font-size: 28px; line-height: 25px; color:#1A1A1A;">V2.0</span>
+                </div>
+            </div>
+            <form class="mt-12 mb-6 flex flex-col">
+                <div class="text-center text-lg">
+                    초기 비밀번호로 설정되어 있습니다.<br>
+                    새로운 비밀번호로 변경하세요.
+                </div>
+                <div class="text-center text-lg">
+                    100일간 비밀번호가 미변경 되었습니다.<br>
+                    새로운 비밀번호로 변경하세요.
+                </div>
+            </form>
+            <button class="btn btn-lg btn-outline btn-orange w-full mt-10 mb-6">새 비밀번호 변경</button>
+            <p class="text-sm text-neutral-400 opacity-80 m-0">이 페이지는 인가된 관리자만 접속할 수 있으며 Chrome 및<br>
+            Edge 브라우저에 최적화되어 있습니다.</p>
+        </div> -->
+
+        <!--비밀번호 강제 변경 > 새 비밀번호 변경 창-->
+        <!-- <div class="login-container">
+            <div class="flex flex-col items-center">
+                <div><img src="assets/images/AF-symbol.svg" alt="AFsymbol"></div>
+                <div class="mt-4 flex items-center">
+                    <img src="assets/images/AF-typo.svg"alt="AFtypo">
+                    <span class="pl-1" style="font-size: 28px; line-height: 25px; color:#1A1A1A;">V2.0</span>
+                </div>
+            </div>
+            <form class="mt-12 mb-6 flex flex-col gap-4">
+                <input class="form-input form-input-lg" type="password" id="password" placeholder="현재 비밀번호를 입력하세요."> 
+                <input class="form-input form-input-lg" type="password" id="password" placeholder="새 비밀번호를 입력하세요."> 
+                <input class="form-input form-input-lg" type="password" id="password" placeholder="새 비밀번호를 한번 더 입력하세요."> 
+            </form>
+            <button class="btn btn-lg btn-outline btn-orange w-full mt-10 mb-6">비밀번호 변경</button>
+            <p class="text-sm text-neutral-400 opacity-80 m-0">이 페이지는 인가된 관리자만 접속할 수 있으며 Chrome 및<br>
+            Edge 브라우저에 최적화되어 있습니다.</p>
+        </div> -->
+
+        <!--자동 로그아웃 안내-->
+        <!-- <div class="login-container">
+            <div class="flex flex-col items-center">
+                <div><img src="assets/images/AF-symbol.svg" alt="AFsymbol"></div>
+                <div class="mt-4 flex items-center">
+                    <img src="assets/images/AF-typo.svg"alt="AFtypo">
+                    <span class="pl-1" style="font-size: 28px; line-height: 25px; color:#1A1A1A;">V2.0</span>
+                </div>
+            </div>
+            <form class="mt-12 mb-6 flex flex-col">
+                <div class="text-center text-lg">
+                    90분 동안 활동이 없어 자동으로 로그아웃되었습니다.<br>
+                    다시 로그인 후 안전하게 이용하세요.
+                </div>
+            </form>
+            <button class="login-btn mt-10 mb-6">로그인 하기</button>
+            <p class="text-sm text-neutral-400 opacity-80 m-0">이 페이지는 인가된 관리자만 접속할 수 있으며 Chrome 및<br>
+            Edge 브라우저에 최적화되어 있습니다.</p>
+        </div> -->
+
+        <!--다른 기기 로그인 상태일 때-->
+        <!-- <div class="login-container">
+            <div class="flex flex-col items-center">
+                <div><img src="assets/images/AF-symbol.svg" alt="AFsymbol"></div>
+                <div class="mt-4 flex items-center">
+                    <img src="assets/images/AF-typo.svg"alt="AFtypo">
+                    <span class="pl-1" style="font-size: 28px; line-height: 25px; color:#1A1A1A;">V2.0</span>
+                </div>
+            </div>
+            <form class="mt-12 mb-6 flex flex-col">
+                <div class="text-center text-lg">
+                    다른 기기 (000.000.00.000)에서 로그인 상태입니다.<br>
+                    기존 연결을 끊고 접속하시겠습니까?
+                </div>
+            </form>
+            <div class="flex gap-2 mt-10 mb-6">
+                <button class="btn btn-lg btn-outline btn-gray flex-shrink-0">로그인 화면으로 돌아가기</button>
+                <button class="btn btn-lg btn-outline btn-orange flex-1">접속 하기</button>
+            </div>
+            <p class="text-sm text-neutral-400 opacity-80 m-0">이 페이지는 인가된 관리자만 접속할 수 있으며 Chrome 및<br>
+            Edge 브라우저에 최적화되어 있습니다.</p>
+        </div> -->
+
+    </div>
+    <footer class="absolute text-sm text-neutral-400" style="bottom: 15px;left: 50%;transform: translateX(-50%);">
+            <p class="m-0">Copyright JIRANDATA. All rights reserved.</p>
+    </footer>
+</body>
+</html>

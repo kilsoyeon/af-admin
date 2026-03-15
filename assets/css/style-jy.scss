@@ -1,0 +1,503 @@
+@use 'tailwind' as *;
+@use "sass:color";
+
+//--------------주연----------------//
+
+/********************************************************login*/
+.login-gradient-bg{
+background:
+      radial-gradient(
+        circle 800px at 40% 70%,
+        rgba(255, 221, 198, 0.6) 0%,
+        rgba(255, 221, 183, 0.3) 30%,
+        rgba(255, 180, 130, 0.1) 60%,
+        transparent 100%),
+
+      radial-gradient(
+        circle 600px at 65% 50%,
+        rgba(255, 153, 139, 0.6) 0%,
+        rgba(252, 108, 108, 0.3) 30%,
+        rgba(172, 77, 39, 0.1) 60%,
+        transparent 100%),
+
+      radial-gradient(
+        circle 350px at 40% 50%,
+        rgba(176, 188, 243, 0.5) 0%,
+        rgba(185, 201, 255, 0.3) 30%,
+        rgba(214, 191, 216, 0.1) 60%,
+        transparent 100%),
+
+      linear-gradient(
+        135deg,
+        #fafafa 0%,
+        #f5f5f7 100%);
+}
+
+.login-container{
+  background-color: $neutral-50;
+  min-width: 360px;
+  min-height: 400px;
+  padding: 50px 30px 30px 30px;
+  border-radius: 10px;
+  border: solid 1px $white;
+  box-shadow: 0 28px 37px -14px rgba(156, 74, 49, 0.3) ;
+  transition: all 300ms ease;
+  
+  &:hover{
+    box-shadow: 0 10px 20px -14px rgba(156, 74, 49, 0.6) ;
+  }
+}
+
+.form-id,.form-pw{
+  display: block;
+  width: 100%;
+  height: 46px;             // 고정 높이
+  line-height: 46px;        // 세로 기준 맞춤
+  padding: 0 16px;          // 위아래 padding 제거
+  border: 1px solid $neutral-200;
+  border-radius: 6px;
+  background-color: $neutral-100;
+  transition: all 200ms ease;
+  color: $neutral-700;
+  font-size: 18px;
+
+  &::placeholder {
+    color: $neutral-400;
+    letter-spacing: -1px;
+    transform: translateY(1px);
+  }
+
+  &:hover {
+  border: 1px solid $orange-500;
+  }
+
+  &:focus {
+    outline: none;
+    background-color:#ffffff;
+    box-shadow: 0 0 6px 2px rgba($orange-400, 0.5);
+    border: 1px solid $orange-500;
+  }
+}
+
+.login-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  .login-marker {
+    appearance: none;
+    -webkit-appearance: none;
+    position: relative;
+    width: 20px;
+    height: 20px;
+    border: 2px solid $neutral-200;
+    border-radius: 4px;
+    background-color: #fff;
+    transition: all 0.2s ease;
+    margin: 0;
+    cursor: pointer;
+    
+    &::after{
+      content: "";
+      position: absolute;
+      display: none;
+      left: 6px;
+      top: 2px;
+      width: 5px;
+      height: 10px;
+      border: solid white;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+
+    &:hover {
+      border-color: $neutral-400;
+    }
+
+    &:checked {
+      background-color: #F95D48;
+      border-color: #F95D48;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 70%;
+      &::after {
+        display: block;
+      }
+    }
+  }
+}
+
+.login-btn{
+  width: 100%;
+  background-color: $orange-100;
+  color: $orange-500;
+  font-size: 20px;
+  font-weight: bold;
+  padding: 10px;
+  border-radius: 6px;
+  transition: all 300ms ease;
+  cursor: pointer;
+  &:hover {
+  background-color: $orange-500;
+  color: $white;
+  }
+}
+
+
+//====헤더 인포======//
+
+.myinfoModal{
+  .modal-dialog{
+    .modal-body{
+      padding: 15px 25px;
+      .form-group{
+        .error-msg {
+            color: $red-500;
+            font-size: 13px;
+            margin-top: 4px;
+        }
+      }
+    }
+  }
+}
+
+.alert-list{
+  list-style: none;
+  padding: 0;
+}
+
+/* 모달 (알림 전체삭제) */
+.alert-delete-modal {
+  z-index: 2000;
+
+  .modal-overlay {
+    z-index: 2001;
+  }
+
+  .modal-dialog {
+    position: relative;
+    z-index: 2002;
+  }
+}
+
+//========정책관리 처리정책설정 문서정책============
+
+.section-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+}
+
+.form-search-box {
+  display: flex;
+  gap: 6px;
+  .form-input {
+    width: 220px;
+  }
+  
+  .btn {
+    white-space: nowrap;
+  }
+}
+
+
+.toggle-container {
+  .toggle-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    
+    .toggle-item {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 2px;
+      
+      .toggle-left {
+        width: 180px;
+      }
+      
+      .toggle-right {
+        padding: 7px 10px;
+        min-height: 50px;
+        
+        .form-select {
+          width: 200px;
+          height: 37px;
+          margin: 0 3px 0 15px;
+        }
+      }
+    }
+  }
+}
+
+.toggle-container:nth-of-type(3) {
+  .toggle-list {
+    .toggle-item {
+      .toggle-left{
+        font-size: 13px;
+      }
+      .toggle-right {
+        min-height: 42px !important;
+      }
+    }
+  }
+}
+.toggle-container:nth-of-type(4) {
+  .toggle-list {
+    .toggle-item {
+      .toggle-left{
+        padding-top: 12px;
+      }
+      .toggle-right {
+        padding-top: 12px;
+        padding-bottom: 10px;
+      }
+    }
+  }
+}
+
+.section-footer{
+  gap: 6px;
+}
+
+/* 토스트 메시지 */
+.toast-message {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background-color: $emerald-500; // 녹색 계열로 통일
+    color: $white;
+    padding: 16px 24px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 9999;
+    opacity: 0;
+    transition: all 0.3s ease;
+
+    &.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+
+    .material-symbols-outlined {
+        font-size: 20px;
+    }
+}
+
+
+//========모니터링 작업관리======
+
+.key-container {
+  border: 1px solid $neutral-200;
+  border-radius: 6px;
+  padding: 15px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: $neutral-400;
+  }
+  &:active {
+    transform: scale(0.98);
+  }
+
+  // active 클래스 추가
+  &.active {
+    border-color: $orange-500;
+    background-color:#fdf8f7;
+  }
+}
+
+
+.table tbody tr.no-hover {
+    pointer-events: none; 
+    &:hover {
+        background-color: inherit !important;
+    }
+}
+
+.replaceInput {
+    transition: all 0.3s ease;
+    opacity: 1;
+    max-height: 100px;
+    overflow: hidden;
+}
+
+// 마스킹이나 삭제가 체크되면 replaceInput 숨기기
+.bg-neutral-10:has(#maskingOption:checked) .replaceInput,
+.bg-neutral-10:has(#deleteOption:checked) .replaceInput {
+    opacity: 0;
+    max-height: 0;
+    margin-top: 0;
+}
+
+
+
+//=======모니터링-이미지로그========
+.contents-body-area.vertical-layout {
+    flex-direction: column;
+    
+    section.search-section {
+        width: 100%;
+        height: auto;
+        flex-shrink: 0;
+        
+        .section-body {
+            padding: 15px;
+        }
+    }
+    
+    section.list-section {
+        width: 100%;
+        flex: 1;
+        min-height: 0;
+    }
+}
+
+// ========== 검색 컨테이너 ==========
+.search-container {
+  position: relative;
+
+  .search-main {
+    display: flex;
+    flex-direction: column;
+  }
+
+  // 기본 검색줄
+  .search-row {
+    .search-left {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 10px;
+    }
+  }
+
+  // 상세 검색줄
+  .detail-search-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease-in-out;
+
+    // 숨김 상태: 버튼만 위로 고정
+    .search-buttons {
+      position: absolute;
+      bottom: 10px;
+      right: 0;
+      display: flex;
+      gap: 8px;
+      opacity: 1;
+      transition: all 0.3s ease-in-out;
+
+      .detail-search-toggle {
+        .toggle-icon {
+          display: inline-block;
+          transition: transform 0.3s ease-in-out;
+        }
+
+        &.active .toggle-icon {
+          transform: rotate(180deg);
+        }
+      }
+    }
+
+    // 상세 인풋 
+    .detail-search-left {
+      display: flex;
+      gap: 20px;
+      opacity: 0;
+      transform: translateY(-4px); 
+      transition:
+        opacity 0.25s ease-out,
+        transform 0.25s ease-out;
+    }
+
+    // 펼침 상태
+    &.active {
+      max-height: 220px;
+
+      .detail-search-left {
+        opacity: 1;
+        transform: translateY(0);
+        transition:
+          opacity 0.3s ease-in,
+          transform 0.3s ease-in;
+      }
+
+      .search-buttons {
+        transition: none;
+        bottom: 0px;
+      }
+      
+    }
+  }
+}
+
+
+// ===== 통합조회 모달창 =====
+
+// 아코디언 컨테이너
+.collapsible {
+  overflow: hidden;
+  opacity: 1;
+  transition: 
+    opacity 0.3s ease-in-out,
+    transform 0.35s ease-in-out;
+
+  &.collapsed {
+    max-height: 0;
+  }
+}
+
+// 화살표 회전
+.arrow-icon {
+  transition: transform 0.3s ease;
+}
+
+.toggle-section.active .arrow-icon {
+  transform: rotate(180deg);
+}
+
+//정보그리드
+.info-table {
+  padding: 10px 15px;
+  th {
+    width: 70px;
+    padding: 3px 0px;
+    font-size: 11px;
+    font-weight: 400;
+    color: $neutral-500;
+    text-align: left;
+    vertical-align: top;
+  }
+  
+  td {
+    width: 194px;
+    padding: 3px 12px 3px 0px;
+    font-size: 13px;
+    color: $neutral-600;
+    vertical-align: top;
+  }
+  tbody {
+    tr:last-child {
+      th {
+        vertical-align: middle;
+      }
+    }
+  }
+}
+.text-wrap{
+  font-size: 13px;
+  color: $neutral-900;
+}
+

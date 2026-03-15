@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    
+    <title>AIFILTER 관리자페이지</title>
+
+    <meta name="description" content="AIFILTER 관리자 페이지">
+    <meta name="author" content="AIFILTER">
+    <meta name="robots" content="noindex, nofollow">
+
+    <!--material icon-->
+    <link rel="preload" href="./assets/fonts/material-symbols/material-symbols-outlined.woff2" as="font" type="font/woff2">
+    <link rel="preload" href="./assets/fonts/material-symbols/material-symbols-rounded.woff2" as="font" type="font/woff2">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/material-symbols.css" />
+    <link rel="stylesheet" type="text/css" href="assets/css/style-sy.css" />
+    <link rel="stylesheet" type="text/css" href="assets/css/style-jy.css" />
+
+    <!-- 파비콘 -->
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="flex w-full">
+        <div class="flex items-center gap-5 border-r border-gray-200 pl-6 pr-10">
+            <button class="btn btn-ghost icon-only">
+                <span class="material-symbols-rounded">dataset_linked</span>
+            </button>
+            <div class="flex items-center gap-3">
+                <img src="assets/images/AF-logo.svg" width="146px" height="28px" alt="AF logo"/>
+                <span class="text-2xl mt-1">V2.0</span>
+            </div>
+        </div>
+        
+        <ul class="gnb flex-1">
+            <li>
+                <a href="대시보드.html">
+                    <span class="menu-icon icon1"></span>
+                    <span>대시보드</span>
+                </a>
+            </li>
+            <li>
+                <a href="모니터링-작업관리.html">
+                    <span class="menu-icon icon2"></span>
+                    <span>모니터링</span>
+                </a>
+            </li>
+            <li>
+                <a class="active" href="정책관리-처리정책설정-이미지정책.html">
+                    <span class="menu-icon icon3"></span>
+                    <span>정책 관리</span>
+                </a>
+            </li>
+            <li>
+                <a href="환경설정-연동대상관리-APIKEY관리.html">
+                    <span class="menu-icon icon4"></span>
+                    <span>환경 설정</span>
+                </a>
+            </li>
+            <li>
+                <a href="시스템현황-자원관리.html">
+                    <span class="menu-icon icon5"></span>
+                    <span>시스템 관리</span>
+                </a>
+            </li>
+        </ul>
+        
+        <div class="unb border-l border-gray-200 px-4">
+            <button class="btn btn-ghost relative">
+                <span class="text-3xl material-symbols-rounded">notifications</span>
+                <span class="absolute top-1 right-2 rounded-full bg-red-600 text-white font-bold text-xs px-1 py-0.5">99</span>
+            </button>
+            <div class="dropdown">
+                <button class="dropdown-btn btn-ghost">
+                    <span class="text-3xl material-symbols-rounded text-neutral-600">account_circle</span>
+                    <span>슈퍼관리자님</span>
+                    <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                </button>
+                <ul class="dropdown-menu">
+                    <li><a href="#">내 정보</a></li>
+                    <li><a href="#">비밀번호 변경</a></li>
+                    <li><a href="#">로그아웃</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Wrap -->
+    <div class="wrap">
+        <!-- LNB -->
+        <nav class="lnb">
+            <ul class="lnb-menu">
+                <li class="lnb-item expandable active expanded" data-toggle="expand">
+                    <a href="#">처리 정책 설정</a>
+                    <ul class="lnb-submenu">
+                        <li class="lnb-subitem active"><a href="정책관리-처리정책설정-이미지정책.html">이미지 정책</a></li>
+                        <li class="lnb-subitem"><a href="정책관리-처리정책설정-문서정책.html">문서 정책</a></li>
+                        <li class="lnb-subitem"><a href="정책관리-처리정책설정-텍스트정책.html">텍스트 정책</a></li>
+                    </ul>
+                </li>
+                <li class="lnb-item expandable" data-toggle="expand">
+                    <a href="#">검사 정책 설정</a>
+                    <ul class="lnb-submenu">
+                        <li class="lnb-subitem"><a href="정책관리-검사정책설정-개인민감정보정책.html">개인/민감 정보 정책</a></li>
+                        <li class="lnb-subitem"><a href="정책관리-검사정책설정-사용자패턴정책.html">사용자 패턴 정책</a></li>
+                        <li class="lnb-subitem"><a href="정책관리-검사정책설정-AINER.html">AI NER 정책</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+        
+        <!-- Contents Area -->
+        <div class="contents-area overflow-y-visible">
+            <!-- Page Header -->
+            <div class="contents-title-area">
+                <button class="btn btn-sm btn-outline btn-gray icon-only"  onclick="location.href='정책관리-처리정책설정-이미지정책.html'">
+                    <span class="material-symbols-outlined">chevron_left</span>
+                </button>
+                <h3 class="text-2xl font-bold ">이미지 정책 등록</h3>
+            </div>
+            
+            <!-- Section -->
+            <section class="w-full">                
+                <div class="section-body">
+                    <!-- 정책명 입력 -->
+                    <div class="flex items-center border-b border-neutral-200 pb-4">
+                        <label class="font-bold w-56">정책 명 <span class="text-red-500 ml-1">*</span></label>
+                        <div class="flex items-center gap-2">
+                            <input type="text" class="form-input w-80" placeholder="정책 명을 입력하세요.">
+                            <button class="btn btn-outline btn-gray">중복 확인</button>
+                        </div>
+                        <!-- <div class="flex items-center gap-2">
+                            <input type="text" class="form-input success w-64" value="기본 정책">
+                            <button class="btn btn-outline btn-green">확인 완료</button>
+                        </div> -->
+                    </div>
+             
+                    <!-- 검사 정책 설정 -->
+                    <div class="toggle-container border-b border-neutral-200 pt-2 pb-4">
+                        <h6 class="text-neutral-800 text-base font-bold  ">검사 정책 설정</h6>
+                        <ul class="toggle-list text-neutral-800 w-full">
+                            <li class="toggle-item setting-group">
+                                <!-- 왼쪽: 제목 + 토글 -->
+                                <div class="w-52 flex justify-between items-center flex-shrink-0">
+                                    <span class="toggle-title">개인/민감정보 검사</span>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" checked class="toggle-input">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+
+                                <!-- 오른쪽: 정책불러오기 + 셀렉트 + 버튼 -->
+                                <div class="toggle-right setting-box bg-neutral-100 rounded-md flex-1 min-w-0 flex items-center">
+                                    <span class="toggle-label text-neutral-500">정책 불러오기</span>
+                                    <div class="form-select">
+                                        <div class="selected" tabindex="0">
+                                            <div class="selected-value">기본 정책</div>
+                                            <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                                        </div>
+                                        <ul class="options">
+                                            <li class="option" data-value="opt1">기본 정책</li>
+                                            <li class="option" data-value="opt2">A정책</li>
+                                            <li class="option" data-value="opt2">B정책</li>
+                                            <li class="option" data-value="opt2">C정책</li>
+                                            <li class="option" data-value="opt2">D정책</li>
+                                        </ul>
+                                    </div>
+                                    <button class="btn btn-ghost icon-only">
+                                        <span class="material-symbols-rounded">search</span>
+                                    </button>
+                                </div>
+                            </li>
+                            <li class="toggle-item setting-group">
+                                <!-- 왼쪽: 제목 + 토글 -->
+                                <div class="w-52 flex justify-between items-center flex-shrink-0">
+                                    <span class="toggle-title">AI NER 객체 검사</span>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" checked class="toggle-input">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+
+                                <!-- 오른쪽: 정책불러오기 + 셀렉트 + 버튼 -->
+                                <div class="toggle-right setting-box bg-neutral-100 rounded-md flex-1 min-w-0 flex items-center">
+                                    <span class="toggle-label text-neutral-500">정책 불러오기</span>
+                                    <div class="form-select">
+                                        <div class="selected" tabindex="0">
+                                            <div class="selected-value">기본 정책</div>
+                                            <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                                        </div>
+                                        <ul class="options">
+                                            <li class="option" data-value="opt1">기본 정책</li>
+                                            <li class="option" data-value="opt2">A정책</li>
+                                            <li class="option" data-value="opt2">B정책</li>
+                                            <li class="option" data-value="opt2">C정책</li>
+                                            <li class="option" data-value="opt2">D정책</li>
+                                        </ul>
+                                    </div>
+                                    <button class="btn btn-ghost icon-only">
+                                        <span class="material-symbols-rounded">search</span>
+                                    </button>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- 이미지 확장자 설정 -->
+                    <div class="flex items-center border-b border-neutral-200 pt-2 pb-4">
+                        <h6 class="text-neutral-800 text-base font-bold w-56 flex-shrink-0">이미지 확장자 설정</h6>
+                        <div class="flex flex-col  flex-1">
+                            <label class="custom-checkbox">
+                                <input type="checkbox">
+                                <span class="checkbox-mark"></span>
+                                <span class="checkbox-label">전체 선택</span>
+                            </label>
+                            <div class="bg-neutral-100 rounded-md flex items-center gap-1 px-4 py-3 mt-2">
+                                <label class="chip-checkbox">
+                                    <input type="checkbox">
+                                    <span class="chip-label">
+                                        <span class="check-icon"><span class="material-symbols-outlined">check</span></span>
+                                        <span class="text-sm">BMP</span>
+                                    </span>
+                                </label>
+                                <label class="chip-checkbox">
+                                    <input type="checkbox" checked>
+                                    <span class="chip-label">
+                                        <span class="check-icon"><span class="material-symbols-outlined">check</span></span>
+                                        <span class="text-sm">GIF</span>
+                                    </span>
+                                </label>
+                                <label class="chip-checkbox">
+                                    <input type="checkbox" checked>
+                                    <span class="chip-label">
+                                        <span class="check-icon"><span class="material-symbols-outlined">check</span></span>
+                                        <span class="text-sm">JPG</span>
+                                    </span>
+                                </label>
+                                <label class="chip-checkbox">
+                                    <input type="checkbox" checked>
+                                    <span class="chip-label">
+                                        <span class="check-icon"><span class="material-symbols-outlined">check</span></span>
+                                        <span class="text-sm">PNG</span>
+                                    </span>
+                                </label>
+                                <label class="chip-checkbox">
+                                    <input type="checkbox" checked>
+                                    <span class="chip-label">
+                                        <span class="check-icon"><span class="material-symbols-outlined">check</span></span>
+                                        <span class="text-sm">TIF</span>
+                                    </span>
+                                </label>
+                                <label class="chip-checkbox">
+                                    <input type="checkbox" checked>
+                                    <span class="chip-label">
+                                        <span class="check-icon"><span class="material-symbols-outlined">check</span></span>
+                                        <span class="text-sm">EMF</span>
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                    </div>
+
+                    <!-- 이미지 처리 설정 -->
+                    <div class="toggle-container pt-2 pb-4">
+                        <h6 class="text-neutral-800 text-base font-bold  ">이미지 처리 설정</h6>
+                        <ul class="toggle-list text-neutral-800 w-full">
+                            <li class="toggle-item setting-group">
+                                <!-- 왼쪽: 제목 + 토글 -->
+                                <div class="w-52 flex justify-between items-center flex-shrink-0 mb-4 mt-4">
+                                    <div class="flex items-center gap-1">
+                                        <span class="toggle-title">회전 이미지 보정</span>
+                                        <div class="tooltip-container">
+                                            <button class="btn btn-xs btn-ghost icon-only"
+                                            data-tooltip="회전 이미지 보정은 회전되어 있는 이미지를 <br> 바르게 정방향으로 보정하여 필터링 하는 기능입니다."><span class="material-symbols-outlined">info</span></button>
+                                        </div>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" checked class="toggle-input">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </li>
+                            <li class="toggle-item">
+                                <!-- 왼쪽: 제목  -->
+                                <div class="w-52 flex justify-between items-center flex-shrink-0">
+                                    <div class="flex items-center gap-1">
+                                        <span class="toggle-title">처리 조건 설정</span>
+                                        <div class="tooltip-container">
+                                            <button class="btn btn-xs btn-ghost icon-only" data-tooltip="이미지 파일 크기는 최대 10MB 까지 처리 가능합니다.">
+                                                <span class="material-symbols-outlined">info</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- 오른쪽: 정책불러오기 + 셀렉트 + 버튼 -->
+                                <div class="toggle-right setting-box checkbox-area text-neutral-500 bg-neutral-100 rounded-md flex-1 min-w-0 flex items-center gap-2 ">
+                                    <span>파일 용량</span>
+                                    <input type="text" class="form-input w-24 text-center" value="10">
+                                    <span>MB 이하로 처리</span>
+                                </div>
+                            </li>
+                            <li class="toggle-item dependent-item ">
+                                <!-- 왼쪽: 제목 -->
+                                <div class="w-52 flex justify-between items-center flex-shrink-0">
+                                    <div class="flex items-center gap-2">
+                                        <span class="toggle-title">추출 타입 설정</span>
+                                        <div class="tooltip-container">
+                                            <button class="btn btn-xs btn-ghost icon-only"
+                                                data-tooltip="KEY Value 기반 추출 시, 이미지 내<br> ‘항목명:값’ 형태로 필드로 추출합니다.(구조화)<br>
+                                                단순 텍스트 추출 시, 이미지 내<br> 텍스트만 순서대로 추출합니다. (비구조화).">
+                                                <span class="material-symbols-outlined">info</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- 오른쪽: 정책불러오기 + 셀렉트 + 버튼 -->
+                                <div class="toggle-right checkbox-area bg-neutral-100 rounded-md flex-1 min-w-0 flex items-center gap-8 ">
+                                    <label class="custom-checkbox">
+                                        <input type="checkbox" checked>
+                                        <span class="checkbox-mark"></span>
+                                        <span class="checkbox-label">KEY-Value 기반 추출</span>
+                                    </label>
+                                    <label class="custom-checkbox">
+                                        <input type="checkbox" checked>
+                                        <span class="checkbox-mark"></span>
+                                        <span class="checkbox-label">단순 텍스트 추출</span>
+                                    </label>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- 저장 버튼 -->
+                    <div class="section-footer flex justify-end gap-2 mt-10">
+                        <button class="btn btn-gray">
+                            <span class="material-symbols-outlined">close</span>취소
+                        </button>
+                        <button class="btn btn-orange">
+                            <span class="material-symbols-outlined">check</span>등록
+                        </button>
+                        <button class="btn btn-orange">
+                            <span class="material-symbols-outlined">check</span>수정
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/toast.js"></script>
+
+    <script>
+
+    ////////// 브라우저 스크롤발생시 lnb 고정되기 
+
+    const lnb = document.querySelector('.lnb');
+    const TRIGGER = 64; // 스크롤 기준 px 값
+
+    window.addEventListener('scroll', () => {
+    const scrollY = window.scrollY || window.pageYOffset;
+
+        if (scrollY > TRIGGER) {
+            lnb.classList.add('scrolling');
+        } else {
+            lnb.classList.remove('scrolling');
+        }
+    });
+
+
+    function toggleControls(elements, enable) {
+        elements.forEach(el => el.classList?.contains('form-select') ? el.classList.toggle('disabled', !enable) : el.disabled = !enable);
+    }
+
+    document.querySelectorAll('.toggle-input').forEach(toggle => {
+        toggle.addEventListener('change', () => {
+            if (toggle.classList.contains('toggle-sub')) {
+                // 서브 토글 - 해당 row만
+                toggleControls(toggle.closest('.sub-toggle-row').querySelectorAll('select, button, input:not(.toggle-sub), .form-select'), toggle.checked);
+            } else if (toggle.classList.contains('toggle-parent')) {
+                // 부모 토글 - 전체 box + 자식 상태 복원 + 섹션 숨김
+                const box = toggle.closest('.setting-group')?.querySelector('.setting-box');
+                if (box) {
+                    box.classList.toggle('opacity-50', !toggle.checked);
+                    box.classList.toggle('pointer-events-none', !toggle.checked);
+                    if (toggle.checked) {
+                        box.querySelectorAll('.toggle-sub').forEach(sub => {
+                            toggleControls(sub.closest('.sub-toggle-row').querySelectorAll('select, button, input:not(.toggle-sub), .form-select'), sub.checked);
+                        });
+                    }
+                }
+                toggle.closest('.toggle-container').nextElementSibling?.classList.toggle('hidden', !toggle.checked);
+            } else {
+                // 일반 토글
+                const box = toggle.closest('.setting-group')?.querySelector('.setting-box');
+                if (box) {
+                    box.classList.toggle('opacity-50', !toggle.checked);
+                    box.classList.toggle('pointer-events-none', !toggle.checked);
+                    toggleControls(box.querySelectorAll('input, .form-select'), toggle.checked);
+                }
+            }
+        });
+    });
+    </script>
+
+</body>
+
+</html>

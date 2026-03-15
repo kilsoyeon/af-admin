@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    
+    <title>AIFILTER 관리자페이지</title>
+
+    <meta name="description" content="AIFILTER 관리자 페이지">
+    <meta name="author" content="AIFILTER">
+    <meta name="robots" content="noindex, nofollow">
+
+    <!--material icon-->
+    <link rel="preload" href="./assets/fonts/material-symbols/material-symbols-outlined.woff2" as="font" type="font/woff2">
+    <link rel="preload" href="./assets/fonts/material-symbols/material-symbols-rounded.woff2" as="font" type="font/woff2">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/material-symbols.css" />
+    <link rel="stylesheet" type="text/css" href="assets/css/style-sy.css" />
+    <link rel="stylesheet" type="text/css" href="assets/css/style-jy.css" />
+
+
+    <!-- 파비콘 -->
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+</head>
+
+<body>
+    <!--header-->
+    <header class="flex-shrink-0">
+        <div class="flex items-center gap-5 border-r border-gray-200 pl-6 pr-10">
+            <div class="dropdown">
+                <button class="dropdown-btn btn btn-ghost icon-only" title="연동 사이트">
+                    <span class="material-symbols-rounded text-2xl">dataset_linked</span>
+                </button>
+                <ul class="dropdown-menu w-72">
+                    <li><a href="#" class="flex items-center gap-3"><img src="assets/images/AI데이터학습지원툴-아이콘.svg" width="22px"/> <span>AI 데이터 학습 지원 툴</span></a></li>
+                    <li><a href="#" class="flex items-center gap-3"><img src="assets/images/학습모델테스트페이지-아이콘.svg" width="22px"/> <span>학습 모델 테스트 페이지</span></a></li>
+                </ul>
+            </div> 
+            <div class="flex items-center gap-3">
+                <img src="assets/images/AF-logo.svg" width="146px" height="28px" alt="AF logo"/>
+                <span class="text-2xl mt-1">V2.0</span>
+            </div>
+        </div>
+        <ul class="gnb flex-1">
+            <li>
+                <a href="대시보드.html">
+                    <span class="menu-icon icon1"></span>
+                    <span>대시보드</span>
+                </a>
+            </li>
+            <li>
+                <a href="모니터링-작업관리.html" >
+                    <span class="menu-icon icon2"></span>
+                    <span>모니터링</span>
+                </a>
+            </li>
+            <li>
+                <a href="정책관리-처리정책설정-이미지정책.html">
+                    <span class="menu-icon icon3"></span>
+                    <span>정책 관리</span>
+                </a>
+            </li>
+            <li>
+                <a class="active" href="환경설정-연동대상관리-APIKEY관리.html">
+                    <span class="menu-icon icon4"></span>
+                    <span>환경 설정</span>
+                </a>
+            </li>
+            <li>
+                <a href="시스템현황-자원관리.html">
+                    <span class="menu-icon icon5"></span>
+                    <span>시스템 현황</span>
+                </a>
+            </li>
+        </ul>
+        <div class="unb border-l border-gray-200 px-4">
+            <button class="btn btn-ghost relative">
+                <span class="text-3xl material-symbols-rounded">notifications</span>
+                <span class="absolute top-1 right-2 rounded-full bg-red-600 text-white font-bold text-xs px-1 py-0.5">99+</span>
+            </button>
+            <div class="dropdown">
+                <button class="dropdown-btn btn-ghost">
+                    <span class="text-3xl material-symbols-rounded text-neutral-600">account_circle</span>
+                    <span>슈퍼관리자님</span>
+                    <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                </button>
+                <ul class="dropdown-menu">
+                    <li class="btn-open-modal"><a href="#">정보 변경</a></li>
+                    <li><a href="#">메뉴얼 다운로드</a></li>
+                    <li><a href="#">로그아웃</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+    
+    <div class="wrap">
+        <!--lnb-->
+        <nav class="lnb">
+            <ul class="lnb-menu">
+                <li class="lnb-item expandable" data-toggle="expand">
+                    <a href="#">연동 대상 관리</a>
+                    <ul class="lnb-submenu">
+                        <li class="lnb-subitem"><a href="환경설정-연동대상관리-APIKEY관리.html">API KEY 관리</a></li>
+                        <li class="lnb-subitem"><a href="환경설정-연동대상관리-RESTAPI.html">REST API</a></li>
+                    </ul>
+                </li>
+                <li class="lnb-item">
+                    <a href="환경설정-관리자설정.html">관리자 설정</a>
+                </li>
+                <li class="lnb-item active">
+                    <a href="환경설정-SMTP설정.html">SMTP 설정</a>
+                </li>
+                <li class="lnb-item">
+                    <a href="환경설정-보안설정.html">보안 설정</a>
+                </li>
+                <li class="lnb-item">
+                    <a href="#">감사로그</a>
+                </li>
+                <li class="lnb-item">
+                    <a href="환경설정-라이선스정보.html">라이선스 정보</a>
+                </li>
+            </ul>
+        </nav>
+        <!--contents-->
+        <div class="contents-area overflow-y-visible">
+            <div class="contents-title-area">
+                <h3 class="text-2xl font-bold">SMTP 설정</h3>
+                <p class="flex-1 text-neutral-600">로그인 관련 보안 설정을 관리합니다.</p>
+                <nav class="breadcrumbs">
+                    <ol class="breadcrumbs-list">
+                        <li class="breadcrumbs-item">
+                            <a href="#" class="breadcrumbs-link"><span class="material-symbols-rounded text-lg">home</span></a>
+                        </li>
+                        <li class="breadcrumbs-item">
+                            <span class="breadcrumbs-current">환경 설정</span>
+                        </li>
+                        <li class="breadcrumbs-item active">
+                            <span class="breadcrumbs-current">SMTP 설정</span>
+                        </li>
+                    </ol>
+                </nav>
+            </div>
+            <div class="contents-body-area w-full">
+                <section class="overflow-y-visible w-2-3">
+                    <div class="section-body setting-group">
+                        <div class="flex items-center h-9">
+                            <label class="w-48">SMTP 사용 여부</label>
+                            <label class="toggle-switch">
+                                <input type="checkbox" class="toggle-input" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-box flex flex-col gap-3">
+                            <div class="flex items-center">
+                                <label class="w-48">SMTP 서버</label>
+                                <div class="flex items-center gap-2">
+                                    <input type="text" class="form-input w-96">
+                                    <span>:</span>
+                                    <input type="text" class="form-input w-32">
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <label class="w-48">발신자 이름</label>
+                                <input type="text" class="form-input w-96">
+                            </div>
+                            <div class="flex items-center">
+                                <label class="w-48">발신자 이메일</label>
+                                <input type="email" class="form-input w-96">
+                            </div>
+                            <div class="flex items-center h-9">
+                                <label class="w-48">Encryption</label>
+                                <div class="flex items-center gap-4">
+                                    <label class="custom-radio">
+                                        <input type="radio" name="options" checked>
+                                        <span class="radio-mark"></span>
+                                        <span class="radio-label">None</span>
+                                    </label>
+                                    <label class="custom-radio">
+                                        <input type="radio" name="options">
+                                        <span class="radio-mark"></span>
+                                        <span class="radio-label">SSL</span>
+                                    </label>
+                                    <label class="custom-radio">
+                                        <input type="radio" name="options">
+                                        <span class="radio-mark"></span>
+                                        <span class="radio-label">TLS</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="flex items-center h-9">
+                                <label class="w-48">메일 서버 인증</label>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="flex items-center">
+                                <label class="w-48">SMTP 사용자 ID</label>
+                                <input type="text" class="form-input w-96">
+                            </div>
+                            <div class="flex items-center">
+                                <label class="w-48">SMTP 사용자 PW</label>
+                                <input type="password" class="form-input w-96">
+                            </div>
+                            <div class="flex items-center">
+                                <label class="w-48">메일 테스트</label>
+                                <button class="btn btn-outline btn-gray"><span class="material-symbols-outlined">outgoing_mail</span>메일 테스트 전송</button>
+                            </div>
+                        </div>
+
+
+                        <div class="flex justify-end mt-10">
+                            <button class="btn btn-orange"><span class="material-symbols-outlined">check</span>저장</button>
+                        </div>
+                        
+                    </div>
+                    
+                </section>
+            </div>
+        </div>
+    </div>
+    
+    <!--관리자 등록 모달-->
+    <div class="modal" id="addTargetModal" hidden>
+        <div class="modal-overlay"></div>
+
+        <div class="modal-dialog">
+            <div class="modal-header">
+            <h2 class="modal-title">관리자 등록</h2>
+            <button class="btn btn-ghost icon-only modal-close" aria-label="닫기">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+            </div>
+
+            <div class="modal-body">
+                <div class="form-wrapper">
+                    <div class="form-group">
+                        <label class="form-label">관리자 등급 <span class="text-red-500">*</span></label>
+                        <div class="flex gap-4 h-9">
+                            <label class="custom-radio">
+                                <input type="radio" name="options" checked>
+                                <span class="radio-mark"></span>
+                                <span class="radio-label">일반관리자</span>
+                            </label>
+                            <label class="custom-radio">
+                                <input type="radio" name="options">
+                                <span class="radio-mark"></span>
+                                <span class="radio-label">작업관리자</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">ID <span class="text-red-500">*</span></label>
+                        <input type="text" class="form-input" placeholder="관리자 ID를 입력하세요.">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">관리자 명 <span class="text-red-500">*</span></label>
+                        <input type="text" class="form-input"  placeholder="관리자 명을 입력하세요.">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">연락처</label></label>
+                        <input type="text" class="form-input"  placeholder="하이픈(-) 입력 (예시: 010-0000-0000)">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">이메일 <span class="text-red-500">*</span></label>
+                        <input type="email" class="form-input"  placeholder="관리자 이메일을 입력하세요.">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">비밀번호 <span class="text-red-500">*</span></label>
+                        <input type="password" class="form-input"  placeholder="영문, 숫자, 특수문자 조합 9~16자리 입력">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">비밀번호 확인 <span class="text-red-500">*</span></label>
+                        <input type="password" class="form-input"  placeholder="영문, 숫자, 특수문자 조합 9~16자리 입력">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">비밀번호 초기화</label></label>
+                        <button class="btn btn-outline btn-gray">비밀번호 초기화 하기</button>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">접근 IP</label>
+                        <input type="text" class="form-input"  placeholder="접근 IP를 입력하세요.">
+                    </div>
+                    <div class="form-group">
+                        <div class="flex items-center gap-2">
+                            <label class="form-label mb-0">관리자 권한</label>
+                            <div class="tooltip-container">
+                                <span class="btn-xs btn-ghost icon-only" data-tooltip="&lt;b&gt;모니터링&lt;/b&gt; 선택: 처리 현황과 결과 로그를 확인.&lt;br&gt; &lt;b&gt;정책관리&lt;/b&gt; 선택: 각 기능에 대한 개별 정책을 설정. &lt;br&gt; &lt;b&gt;전체&lt;/b&gt; 선택: 전체 기능을 사용 가능.">
+                                    <span class="material-symbols-outlined mt-2">info</span>
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-4 h-9">
+                            <label class="custom-checkbox" >
+                                <input type="checkbox" checked>
+                                <span class="checkbox-mark"></span>
+                                <span class="checkbox-label">모니터링</span>
+                            </label>
+                            <label class="custom-checkbox" checked>
+                                <input type="checkbox">
+                                <span class="checkbox-mark"></span>
+                                <span class="checkbox-label">정책 관리</span>
+                            </label>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer gap-2">
+                <button class="btn btn-gray" onclick="document.getElementById('addTargetModal').hidden=true"><span class="material-symbols-outlined">close</span>취소</button>
+                <button class="btn btn-orange"><span class="material-symbols-outlined">check</span>등록</button>
+            </div>
+        </div>
+    </div>
+
+ 
+
+    <script>
+        ////////////////// toggle-input 요소에 대해 반복 처리
+
+        document.querySelectorAll('.toggle-input').forEach(toggle => {
+        toggle.addEventListener('change', () => {
+            // 이 toggle과 같은 그룹(setting-group) 안의 box 찾기
+            const group = toggle.closest('.setting-group');
+            const box = group.querySelector('.setting-box');
+
+            if (toggle.checked) {
+            // ON → 활성화
+            box.classList.remove('opacity-50', 'pointer-events-none');
+            box.querySelectorAll('input').forEach(input => input.disabled = false);
+            } else {
+            // OFF → 비활성화
+            box.classList.add('opacity-50', 'pointer-events-none');
+            box.querySelectorAll('input').forEach(input => input.disabled = true);
+            }
+        });
+        });
+
+
+    </script>
+<script src="assets/js/common.js"></script>
+
+</body>
+
+
+</html>
